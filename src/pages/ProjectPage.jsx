@@ -43,10 +43,10 @@ export default function ProjectPage() {
           <Link to={to("/work")} className="eyebrow -my-3 inline-flex items-center gap-2 py-3 hover:text-white">
             <FiArrowLeft className="h-3.5 w-3.5 rtl:-scale-x-100" /> {pick("All projects", "جميع الأعمال")}
           </Link>
-          <SplitTitle key={p.slug + lang} as="h1" onMount lines={t(p.name)} letterClass="text-chrome-light" className="mt-8 text-[clamp(2.55rem,8.5vw,7.22rem)]" />
+          <SplitTitle key={p.slug + lang} as="h1" onMount lines={t(p.name)} letterClass="text-chrome-light" className="mt-8 text-[clamp(2rem,4.6vw,3.75rem)]" />
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-              <p className="text-2xl font-light text-mist md:text-3xl">{t(p.tagline)}</p>
+              <p className="text-lg font-light text-mist md:text-2xl">{t(p.tagline)}</p>
               <div className="mt-8">
                 <ProjectLinks project={p} />
               </div>
@@ -75,7 +75,7 @@ export default function ProjectPage() {
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-8">
         <Reveal>
           <p className="eyebrow">{p.mock === "web" ? pick("Inside the platform", "من داخل المنصة") : pick("Inside the app", "من داخل التطبيق")}</p>
-          <SplitTitle lines={pick("Screens", "الشاشات")} letterClass="text-chrome" className="mt-4 text-[clamp(2.21rem,6.8vw,4.67rem)]" />
+          <SplitTitle lines={pick("Screens", "الشاشات")} letterClass="text-chrome" className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)]" />
         </Reveal>
         <div dir="ltr" className="no-scrollbar -mx-4 mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-6 sm:-mx-8 sm:px-8">
           {screens.map((s, k) => (
@@ -100,13 +100,13 @@ export default function ProjectPage() {
         <div className="mx-auto max-w-5xl px-4 py-24 sm:px-8 md:py-32">
           <Reveal className="mb-16 grid gap-8 md:grid-cols-[1fr_2fr]">
             <p className="eyebrow !text-black/50">{pick("The challenge", "التحدي")}</p>
-            <p className="text-2xl font-medium leading-snug md:text-3xl">{t(p.challenge)}</p>
+            <p className="text-lg font-medium leading-snug md:text-2xl">{t(p.challenge)}</p>
           </Reveal>
           <Reveal className="grid gap-8 md:grid-cols-[1fr_2fr]">
             <p className="eyebrow !text-black/50">{pick("The solution", "الحل")}</p>
-            <p className="text-xl leading-relaxed text-black/75 md:text-2xl">{t(p.description)}</p>
+            <p className="text-base leading-relaxed text-black/75 md:text-xl">{t(p.description)}</p>
           </Reveal>
-          <SplitTitle lines={pick("Features", "المزايا")} letterClass="text-brand-grad" className="mt-24 text-center text-[clamp(2.38rem,7.65vw,5.1rem)]" />
+          <SplitTitle lines={pick("Features", "المزايا")} letterClass="text-brand-grad" className="mt-24 text-center text-[clamp(1.9rem,3.8vw,3rem)]" />
           <div className="mt-14">
             <NumberedRows items={p.features.map((f) => ({ title: t(f.title), text: t(f.text) }))} />
           </div>

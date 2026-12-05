@@ -76,7 +76,7 @@ export default function Contact() {
       <section className="mx-auto max-w-7xl px-4 sm:px-8">
         <Reveal>
           <p className="eyebrow">{pick("Free consultation · Fixed quote", "استشارة مجانية · عرض سعر واضح")}</p>
-          <SplitTitle key={lang} as="h1" onMount lines={pick(["Start your", "project"], ["ابدأ", "مشروعك"])} letterClass="text-chrome-light" className="mt-6 text-[clamp(2.55rem,9.35vw,7.22rem)]" />
+          <SplitTitle key={lang} as="h1" onMount lines={pick(["Start your", "project"], ["ابدأ", "مشروعك"])} letterClass="text-chrome-light" className="mt-6 text-[clamp(2rem,4.6vw,3.75rem)]" />
         </Reveal>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1.5fr_1fr]">

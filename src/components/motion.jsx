@@ -213,7 +213,7 @@ export function Stats({ items }) {
         >
           <Tilt max={12} className="h-full rounded-[28px]">
             <div className="h-full rounded-[28px] border border-white/10 bg-ink-2 p-6 text-start md:p-8">
-              <p dir="ltr" className="display text-extrude-dark text-[clamp(2.38rem,5.1vw,3.82rem)] text-white rtl:text-right">
+              <p dir="ltr" className="display text-extrude-dark text-[clamp(1.9rem,3.2vw,2.6rem)] text-white rtl:text-right">
                 <Counter value={s.value} decimals={s.decimals} />
                 {s.suffix}
               </p>
@@ -240,7 +240,7 @@ export function NumberedRows({ items, light = true }) {
           style={{ transformPerspective: 1000, transformOrigin: "top" }}
           className={`grid grid-cols-[auto_1fr] items-center gap-6 border-b py-8 md:gap-12 ${light ? "border-black/10" : "border-white/10"}`}
         >
-          <span className="display text-extrude text-[clamp(2.38rem,5.95vw,4.25rem)]" dir="ltr">
+          <span className="display text-extrude text-[clamp(1.8rem,3.4vw,2.6rem)]" dir="ltr">
             {String(i + 1).padStart(2, "0")}
           </span>
           <div>

@@ -31,7 +31,7 @@ function Hero() {
             onMount
             lines={t(hero.title)}
             letterClass="text-chrome-light"
-            className="mt-6 text-[clamp(2.21rem,6.29vw,5.44rem)]"
+            className="mt-6 text-[clamp(2rem,4.3vw,3.6rem)]"
           />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -94,7 +94,7 @@ function Services() {
     <section id="services" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-24 sm:px-8 md:py-32">
       <Reveal className="max-w-3xl">
         <p className="eyebrow !text-black/50">{ar ? "ماذا نقدم" : "What we do"}</p>
-        <SplitTitle lines={ar ? ["خدماتنا"] : ["Our", "services"]} className="mt-4 text-[clamp(2.55rem,7.65vw,5.52rem)]" letterClass="text-brand-grad" />
+        <SplitTitle lines={ar ? ["خدماتنا"] : ["Our", "services"]} className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)]" letterClass="text-brand-grad" />
         <p className="mt-6 text-lg leading-relaxed text-black/60">
           {ar
             ? "من موقع واحد إلى منظومة كاملة من المنصات والتطبيقات ولوحات التحكم — نتولى التصميم والتطوير والإطلاق والدعم."
@@ -120,7 +120,7 @@ function Services() {
                     <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[linear-gradient(160deg,#c2253f,#680313)] text-white shadow-[0_10px_30px_-10px_#e0405a]">
                       <Icon className="h-6 w-6" />
                     </span>
-                    <span className="display text-extrude-dark text-5xl text-white/90" dir="ltr">
+                    <span className="display text-extrude-dark text-3xl text-white/90" dir="ltr">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
@@ -150,7 +150,7 @@ function Work() {
       <div className="mx-auto max-w-7xl">
         <Reveal className="text-center">
           <p className="eyebrow">{ar ? "منتجات حقيقية يستخدمها عملاء حقيقيون" : "Real products, used by real customers"}</p>
-          <SplitTitle lines={ar ? "أعمالنا" : "Our work"} letterClass="text-chrome" className="mt-4 text-[clamp(2.55rem,9.35vw,6.8rem)]" />
+          <SplitTitle lines={ar ? "أعمالنا" : "Our work"} letterClass="text-chrome" className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)]" />
         </Reveal>
         <RingCarousel projects={projects} />
         <div className="mt-16 grid gap-5 md:grid-cols-2">
@@ -177,7 +177,7 @@ function Process() {
       <div className="mx-auto max-w-7xl px-4 py-24 sm:px-8 md:py-32">
         <Reveal className="text-center">
           <p className="eyebrow">{ar ? "من الفكرة إلى الإطلاق" : "From idea to launch"}</p>
-          <SplitTitle lines={ar ? "طريقة عملنا" : ["How we", "work"]} letterClass="text-chrome" className="mt-4 text-[clamp(2.55rem,7.65vw,5.52rem)]" />
+          <SplitTitle lines={ar ? "طريقة عملنا" : ["How we", "work"]} letterClass="text-chrome" className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)]" />
         </Reveal>
         <ol className="relative mt-16 grid gap-4 md:grid-cols-4 lg:grid-cols-7">
           <div className="pointer-events-none absolute inset-x-0 top-[38px] hidden h-px bg-[linear-gradient(90deg,transparent,#e0405a88,transparent)] lg:block" />
@@ -213,7 +213,7 @@ function WhyUs() {
     <div className="mx-auto max-w-6xl px-4 py-24 sm:px-8 md:py-32">
       <Reveal className="text-center">
         <p className="eyebrow !text-black/50">{ar ? "لماذا 646" : "Why 646"}</p>
-        <SplitTitle lines={ar ? "لماذا نحن" : ["Why", "choose us"]} className="mt-4 text-[clamp(2.55rem,7.65vw,5.52rem)]" letterClass="text-brand-grad" />
+        <SplitTitle lines={ar ? "لماذا نحن" : ["Why", "choose us"]} className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)]" letterClass="text-brand-grad" />
       </Reveal>
       <div className="mt-16">
         <NumberedRows items={whyUs.map((w) => ({ title: t(w.title), text: t(w.text) }))} />
@@ -241,7 +241,7 @@ function About() {
         </div>
         <div className="p-8 md:p-14">
           <p className="eyebrow">{t(about.eyebrow)}</p>
-          <h3 className="mt-4 text-3xl font-semibold uppercase md:text-5xl">{t(about.title)}</h3>
+          <h3 className="mt-4 text-2xl font-semibold uppercase md:text-3xl">{t(about.title)}</h3>
           <p className="mt-2 text-accent">{t(about.role)}</p>
           <p className="mt-6 leading-relaxed text-mist">{t(about.text)}</p>
           <div className="mt-8 rounded-[24px] border border-white/10 p-6">
@@ -274,7 +274,7 @@ function Faq() {
     <section id="faq" className="mx-auto max-w-4xl scroll-mt-20 px-4 pt-24 sm:px-8 md:pt-32">
       <Reveal className="text-center">
         <p className="eyebrow">{ar ? "لديك سؤال؟" : "Got questions?"}</p>
-        <SplitTitle lines={ar ? "الأسئلة الشائعة" : "FAQ"} letterClass="text-chrome" className="mt-4 text-[clamp(2.55rem,7.65vw,5.52rem)]" />
+        <SplitTitle lines={ar ? "الأسئلة الشائعة" : "FAQ"} letterClass="text-chrome" className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)]" />
       </Reveal>
       <div className="mt-14 border-t border-white/10">
         {faq.map((f, i) => (

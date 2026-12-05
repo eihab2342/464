@@ -67,7 +67,7 @@ export function ProjectCard({ project, large = false }) {
               {t(project.category)}
               {project.status !== "live" && <span className="ms-2 text-accent">· {ar ? "قيد التطوير" : "In development"}</span>}
             </p>
-            <h3 className={`${large ? "text-2xl md:text-4xl" : "text-lg"} font-semibold uppercase leading-tight`}>{t(project.name)}</h3>
+            <h3 className={`${large ? "text-xl md:text-3xl" : "text-lg"} font-semibold uppercase leading-tight`}>{t(project.name)}</h3>
             {large && <p className="mt-3 max-w-xl text-sm leading-relaxed text-mist md:text-base">{t(project.tagline)}</p>}
             <PlatformIcons project={project} className="mt-3 text-mist" />
           </div>
