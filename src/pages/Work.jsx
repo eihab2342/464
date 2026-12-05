@@ -26,7 +26,7 @@ export default function Work() {
       <section className="mx-auto max-w-7xl px-4 sm:px-8">
         <Reveal>
           <p className="eyebrow">{ar ? `${projects.length} مشاريع · منصات وتطبيقات` : `${projects.length} projects · platforms & apps`}</p>
-          <SplitTitle key={lang} as="h1" onMount lines={ar ? ["أعمالنا"] : ["Our", "work"]} letterClass="text-chrome-light" className="mt-6 text-[clamp(3rem,11vw,8.5rem)]" />
+          <SplitTitle key={lang} as="h1" onMount lines={ar ? ["أعمالنا"] : ["Our", "work"]} letterClass="text-chrome-light" className="mt-6 text-[clamp(2.55rem,9.35vw,7.22rem)]" />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
             {ar
               ? "منتجات رقمية نبنيها ونشغّلها — من منصات الويب إلى تطبيقات الجوال ولوحات التحكم."

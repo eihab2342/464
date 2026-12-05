@@ -43,7 +43,7 @@ export default function ProjectPage() {
           <Link to={to("/work")} className="eyebrow -my-3 inline-flex items-center gap-2 py-3 hover:text-white">
             <FiArrowLeft className="h-3.5 w-3.5 rtl:-scale-x-100" /> {pick("All projects", "جميع الأعمال")}
           </Link>
-          <SplitTitle key={p.slug + lang} as="h1" onMount lines={t(p.name)} letterClass="text-chrome-light" className="mt-8 text-[clamp(3rem,10vw,8.5rem)]" />
+          <SplitTitle key={p.slug + lang} as="h1" onMount lines={t(p.name)} letterClass="text-chrome-light" className="mt-8 text-[clamp(2.55rem,8.5vw,7.22rem)]" />
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
               <p className="text-2xl font-light text-mist md:text-3xl">{t(p.tagline)}</p>
@@ -75,7 +75,7 @@ export default function ProjectPage() {
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-8">
         <Reveal>
           <p className="eyebrow">{p.mock === "web" ? pick("Inside the platform", "من داخل المنصة") : pick("Inside the app", "من داخل التطبيق")}</p>
-          <SplitTitle lines={pick("Screens", "الشاشات")} letterClass="text-chrome" className="mt-4 text-[clamp(2.6rem,8vw,5.5rem)]" />
+          <SplitTitle lines={pick("Screens", "الشاشات")} letterClass="text-chrome" className="mt-4 text-[clamp(2.21rem,6.8vw,4.67rem)]" />
         </Reveal>
         <div dir="ltr" className="no-scrollbar -mx-4 mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-6 sm:-mx-8 sm:px-8">
           {screens.map((s, k) => (
@@ -106,7 +106,7 @@ export default function ProjectPage() {
             <p className="eyebrow !text-black/50">{pick("The solution", "الحل")}</p>
             <p className="text-xl leading-relaxed text-black/75 md:text-2xl">{t(p.description)}</p>
           </Reveal>
-          <SplitTitle lines={pick("Features", "المزايا")} letterClass="text-brand-grad" className="mt-24 text-center text-[clamp(2.8rem,9vw,6rem)]" />
+          <SplitTitle lines={pick("Features", "المزايا")} letterClass="text-brand-grad" className="mt-24 text-center text-[clamp(2.38rem,7.65vw,5.1rem)]" />
           <div className="mt-14">
             <NumberedRows items={p.features.map((f) => ({ title: t(f.title), text: t(f.text) }))} />
           </div>

@@ -95,7 +95,7 @@ export function Footer({ cta = true }) {
               <SplitTitle
                 lines={ar ? ["لنبنِ", "منتجك", "القادم."] : ["Let's build", "your next", "product."]}
                 letterClass="text-chrome"
-                className="text-[clamp(3rem,9vw,7.5rem)]"
+                className="text-[clamp(2.55rem,7.65vw,6.38rem)]"
               />
             </Reveal>
             <Reveal delay={0.15}>
