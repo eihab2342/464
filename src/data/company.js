@@ -181,7 +181,7 @@ export const whyUs = [
   {
     title: { en: "Products, not just projects", ar: "منتجات لا مجرد مشاريع" },
     text: {
-      en: "We build and run our own products like Sell Max and Ard w Talab Qatar, so we know what it takes to grow one.",
+      en: "We build and run our own products like SaleMax and Ard w Talab Qatar, so we know what it takes to grow one.",
       ar: "نبني ونشغّل منتجاتنا الخاصة مثل سيل ماكس وعرض وطلب قطر، لذلك نعرف ما يحتاجه المنتج لينمو.",
     },
   },

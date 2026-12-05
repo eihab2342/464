@@ -6,7 +6,7 @@ import { useLang } from "../lib/i18n";
 import { projects, getProject } from "../data/projects";
 import { whatsappLink } from "../data/company";
 import { NumberedRows, Reveal, SplitTitle, Tilt } from "../components/motion";
-import { ProjectLinks, Showcase } from "../components/Project";
+import { ProjectLinks, Showcase, hostOf } from "../components/Project";
 import { Browser, Phone, screensOf } from "../components/Mocks";
 import { Footer } from "../components/Layout";
 import NotFound from "./NotFound";
@@ -89,7 +89,7 @@ export default function ProjectPage() {
               className={`shrink-0 snap-center ${p.mock === "web" ? "w-[85vw] max-w-[620px]" : "w-[230px] sm:w-[260px]"}`}
             >
               <Tilt max={p.mock === "web" ? 6 : 12} className={p.mock === "web" ? "rounded-[18px]" : "rounded-[2.4rem]"}>
-                {p.mock === "web" ? <Browser screen={s} alt={`${t(p.name)} ${k + 1}`} /> : <Phone screen={s} alt={`${t(p.name)} ${k + 1}`} />}
+                {p.mock === "web" ? <Browser screen={s} url={hostOf(p)} alt={`${t(p.name)} ${k + 1}`} /> : <Phone screen={s} alt={`${t(p.name)} ${k + 1}`} />}
               </Tilt>
             </motion.div>
           ))}

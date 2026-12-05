@@ -8,76 +8,81 @@
 
 export const projects = [
   {
-    slug: "sell-max",
-    name: { en: "Sell Max", ar: "سيل ماكس" },
-    category: { en: "Website builder", ar: "منصة إنشاء المواقع" },
+    slug: "salemax",
+    name: { en: "SaleMax", ar: "سيل ماكس" },
+    category: { en: "Web & app development", ar: "تطوير المواقع والتطبيقات" },
     tagline: {
-      en: "Launch your website and online store in minutes.",
-      ar: "أطلق موقعك ومتجرك الإلكتروني في دقائق.",
+      en: "Websites. Mobile apps. One focus: your project.",
+      ar: "مواقع إلكترونية. تطبيقات موبايل. هدف واحد: نجاح مشروعك.",
     },
     challenge: {
-      en: "Small businesses needed a professional website and online store without hiring developers, paying high costs or waiting for weeks.",
-      ar: "احتاجت المشاريع الصغيرة إلى موقع ومتجر إلكتروني احترافي دون توظيف مبرمجين أو دفع تكاليف عالية أو الانتظار لأسابيع.",
+      en: "SaleMax needed a website that explains its web and mobile services clearly, shows its work and turns visitors into real project requests — in Arabic and English.",
+      ar: "احتاجت SaleMax إلى موقع يشرح خدمات تطوير المواقع والتطبيقات بوضوح، ويعرض أعمالها، ويحوّل الزوار إلى طلبات مشاريع حقيقية — بالعربية والإنجليزية.",
     },
     description: {
-      en: "Sell Max is a platform for building websites and online stores without code. Merchants pick a ready template, customise it with a visual editor, add products and categories, connect payment and shipping, link their own domain and manage orders and customers from one dashboard — in a fast, fully Arabic experience.",
-      ar: "سيل ماكس منصة لإنشاء المواقع والمتاجر الإلكترونية بدون برمجة. يختار التاجر قالبًا جاهزًا، ويعدّله بمحرر مرئي، ويضيف منتجاته وأقسامه، ويربط الدفع والشحن، ويربط نطاقه الخاص، ويدير الطلبات والعملاء من لوحة تحكم واحدة — في تجربة عربية سريعة بالكامل.",
+      en: "SaleMax designs and develops websites and mobile apps — from business websites and online stores to iPhone and Android apps. We built its bilingual website: clear service pages for web and mobile, a portfolio section, a step-by-step journey from idea to launch, an interactive builder where visitors pick the features they need (payments, bookings, delivery, WhatsApp, orders, reports) and send them as a project request, and a quick quote request on every page.",
+      ar: "سيل ماكس تصمّم وتطوّر المواقع الإلكترونية وتطبيقات الموبايل — من مواقع الشركات والمتاجر الإلكترونية إلى تطبيقات iPhone وAndroid. بنينا موقعها بلغتين: صفحات خدمات واضحة للمواقع والتطبيقات، وقسم للأعمال، ورحلة خطوة بخطوة من الفكرة حتى الإطلاق، وأداة تفاعلية يختار فيها الزائر الوظائف التي يحتاجها (الدفع، الحجوزات، التوصيل، واتساب، الطلبات، التقارير) ويرسلها كطلب مشروع، مع طلب عرض سعر سريع من أي صفحة.",
     },
     features: [
       {
-        title: { en: "Ready templates", ar: "قوالب جاهزة" },
+        title: { en: "Arabic & English", ar: "عربي وإنجليزي" },
         text: {
-          en: "Professional templates for every kind of business, ready to publish in minutes.",
-          ar: "قوالب احترافية لكل أنواع الأنشطة، جاهزة للنشر خلال دقائق.",
+          en: "A full bilingual experience with right-to-left layouts and a one-tap language switch.",
+          ar: "تجربة كاملة بلغتين مع واجهات من اليمين لليسار وتبديل اللغة بلمسة.",
         },
       },
       {
-        title: { en: "Visual editor", ar: "محرر مرئي" },
+        title: { en: "Web & mobile services", ar: "خدمات المواقع والتطبيقات" },
         text: {
-          en: "Edit sections, colours, text and images by dragging and dropping — no code.",
-          ar: "عدّل الأقسام والألوان والنصوص والصور بالسحب والإفلات — بدون كود.",
+          en: "Dedicated pages for website development and mobile app development, each with its own solutions.",
+          ar: "صفحات مخصصة لتطوير المواقع وتطوير تطبيقات الموبايل، لكل منها حلولها.",
         },
       },
       {
-        title: { en: "Products & orders", ar: "المنتجات والطلبات" },
+        title: { en: "Project builder", ar: "ركّب تصور مشروعك" },
         text: {
-          en: "Add products, variants and stock, then follow every order from payment to delivery.",
-          ar: "أضف المنتجات وخياراتها والمخزون، وتابع كل طلب من الدفع حتى التوصيل.",
+          en: "Visitors pick features like payments, bookings and delivery, watch their project take shape and send it to the team.",
+          ar: "يختار الزائر وظائف مثل الدفع والحجوزات والتوصيل، ويرى تصور مشروعه يتكوّن أمامه، ثم يرسله للفريق.",
         },
       },
       {
-        title: { en: "Payments & shipping", ar: "الدفع والشحن" },
+        title: { en: "Idea-to-launch journey", ar: "رحلة من الفكرة للإطلاق" },
         text: {
-          en: "Online payment gateways, cash on delivery and shipping zones out of the box.",
-          ar: "بوابات دفع إلكتروني والدفع عند الاستلام ومناطق الشحن جاهزة مباشرة.",
+          en: "An interactive four-step timeline that shows how an idea becomes a working product.",
+          ar: "خط زمني تفاعلي من أربع مراحل يوضح كيف تتحول الفكرة إلى منتج يعمل.",
         },
       },
       {
-        title: { en: "Domain & SEO", ar: "النطاق وتحسين الظهور" },
+        title: { en: "Portfolio showcase", ar: "عرض الأعمال" },
         text: {
-          en: "Connect your own domain with SSL, and fine-tune titles and links for Google.",
-          ar: "اربط نطاقك الخاص مع شهادة SSL، وحسّن العناوين والروابط لمحركات البحث.",
+          en: "Project cards with details and screens, including Ard w Talab Qatar.",
+          ar: "بطاقات للمشاريع بتفاصيلها وشاشاتها، ومنها عرض وطلب قطر.",
         },
       },
       {
-        title: { en: "Sales dashboard", ar: "لوحة المبيعات" },
+        title: { en: "Quote requests", ar: "طلب عرض سعر" },
         text: {
-          en: "Sales, visitors, best sellers and customers in clear live reports.",
-          ar: "المبيعات والزيارات والأكثر مبيعًا والعملاء في تقارير مباشرة وواضحة.",
+          en: "A clear call to discuss a project or request a quote from every section of the site.",
+          ar: "دعوة واضحة لمناقشة المشروع أو طلب عرض سعر من كل أقسام الموقع.",
         },
       },
     ],
-    tech: ["Laravel", "PHP", "React", "MySQL", "REST APIs", "Payment gateways", "SEO", "RTL / Arabic"],
+    tech: ["Next.js", "React", "Tailwind CSS", "Vercel", "Responsive", "RTL / Arabic", "SEO"],
     platforms: { en: "Web", ar: "الويب" },
-    services: { en: "Product · Design · Development", ar: "منتج · تصميم · تطوير" },
+    services: { en: "Design · Development · Launch", ar: "تصميم · تطوير · إطلاق" },
     status: "live", // "live" | "development"
-    color: "#c2253f",
+    color: "#e0144c",
     mock: "web",
-    url: "", // TODO: live website link
+    url: "https://salemax.vercel.app/",
     googlePlay: "",
     appStore: "",
     cover: "",
-    screens: [],
+    screens: [
+      "/projects/salemax/1-home.webp",
+      "/projects/salemax/2-services.webp",
+      "/projects/salemax/3-core-services.webp",
+      "/projects/salemax/4-journey.webp",
+    ],
   },
   {
     slug: "ard-w-talab-qatar",

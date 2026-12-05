@@ -7,6 +7,9 @@ import { useLang } from "../lib/i18n";
 import { Tilt } from "./motion";
 import { Browser, Phone, screensOf } from "./Mocks";
 
+/* Domain shown in the browser frame */
+export const hostOf = (p) => (p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : `${p.slug}.com`);
+
 /* Project cover: real image if set, otherwise a composed mock */
 export function ProjectCover({ project, className = "" }) {
   const screens = screensOf(project);
@@ -21,7 +24,7 @@ export function ProjectCover({ project, className = "" }) {
       <div className="bg-grid absolute inset-0 opacity-60" />
       {project.mock === "web" ? (
         <div className="absolute inset-x-[9%] top-[14%]" style={{ transform: "perspective(900px) rotateX(10deg)", transformOrigin: "top" }}>
-          <Browser screen={screens[0]} url="sellmax.app" />
+          <Browser screen={screens[0]} url={hostOf(project)} />
         </div>
       ) : (
         <div className="absolute inset-0 flex items-start justify-center gap-[4%] pt-[9%]" dir="ltr">
@@ -134,7 +137,7 @@ function RingPanel({ project, variant }) {
     <div className="relative h-full w-full" style={{ background: `radial-gradient(120% 90% at 20% 0%, ${project.color}99, #0d0709 70%)` }}>
       {project.mock === "web" ? (
         <div className="absolute inset-x-[7%] top-[10%]">
-          <Browser screen={s} url="sellmax.app" />
+          <Browser screen={s} url={hostOf(project)} />
         </div>
       ) : (
         <div className="absolute inset-0 flex justify-center gap-[6%] pt-[8%]">
@@ -207,13 +210,13 @@ export function Showcase({ project }) {
       {project.mock === "web" ? (
         <motion.div className="relative w-[86%] max-w-[900px]" style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}>
           <div style={{ transform: "translateZ(-80px) translate(-14%, -16%) scale(0.8)" }} className="absolute inset-0 opacity-50">
-            <Browser screen={screens[2] ?? screens[0]} />
+            <Browser screen={screens[2] ?? screens[0]} url={hostOf(project)} />
           </div>
           <div style={{ transform: "translateZ(-40px) translate(14%, -9%) scale(0.88)" }} className="absolute inset-0 opacity-70">
-            <Browser screen={screens[1] ?? screens[0]} />
+            <Browser screen={screens[1] ?? screens[0]} url={hostOf(project)} />
           </div>
           <div style={{ transform: "translateZ(40px)" }} className="relative">
-            <Browser screen={screens[0]} />
+            <Browser screen={screens[0]} url={hostOf(project)} />
           </div>
         </motion.div>
       ) : (
