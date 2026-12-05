@@ -1,0 +1,35 @@
+import { Route, Routes } from "react-router-dom";
+import { LangProvider } from "./lib/i18n";
+import { Header, ScrollManager, WhatsAppFab } from "./components/Layout";
+import Home from "./pages/Home";
+import Work from "./pages/Work";
+import ProjectPage from "./pages/ProjectPage";
+import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
+
+// Arabic routes at "/", English routes under "/en"
+const pages = [
+  ["", <Home />],
+  ["work", <Work />],
+  ["work/:slug", <ProjectPage />],
+  ["contact", <Contact />],
+];
+
+export default function App() {
+  return (
+    <LangProvider>
+      <ScrollManager />
+      <Header />
+      <Routes>
+        {pages.map(([path, el]) => (
+          <Route key={path} path={`/${path}`} element={el} />
+        ))}
+        {pages.map(([path, el]) => (
+          <Route key={`en-${path}`} path={`/en${path ? `/${path}` : ""}`} element={el} />
+        ))}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <WhatsAppFab />
+    </LangProvider>
+  );
+}
