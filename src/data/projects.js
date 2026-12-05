@@ -149,7 +149,11 @@ export const projects = [
     googlePlay: "", // TODO
     appStore: "", // TODO
     cover: "",
-    screens: [],
+    screens: [
+      "/projects/ard-w-talab-qatar/1-home.webp",
+      "/projects/ard-w-talab-qatar/2-my-ads.webp",
+      "/projects/ard-w-talab-qatar/3-chat.webp",
+    ],
   },
 ];
 
