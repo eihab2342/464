@@ -10,6 +10,38 @@ import { GalleryStrip } from "../components/Group";
 import { Browser, Phone, screensOf } from "../components/Mocks";
 import { Footer } from "../components/Layout";
 import NotFound from "./NotFound";
+import { ProductWall } from "../components/ProductWall";
+
+/* Horizontal row of real screens (browser windows or phones) */
+function ScreenRow({ eyebrow, title, items, web = false, c }) {
+  const { t } = useLang();
+  if (!items.length) return null;
+  return (
+    <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-8">
+      <Reveal>
+        <p className="eyebrow">{eyebrow}</p>
+        <SplitTitle lines={title} letterClass="text-chrome" className={H2} />
+      </Reveal>
+      <div dir="ltr" className="no-scrollbar -mx-4 mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-6 sm:-mx-8 sm:px-8">
+        {items.map((s, k) => (
+          <motion.div
+            key={s + k}
+            initial={{ opacity: 0, rotateY: -70, x: 60 }}
+            whileInView={{ opacity: 1, rotateY: 0, x: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.9, delay: Math.min(k, 5) * 0.1, ease }}
+            style={{ transformPerspective: 1200, transformOrigin: "left center" }}
+            className={`shrink-0 snap-center ${web ? "w-[85vw] max-w-[680px]" : "w-[220px] sm:w-[250px]"}`}
+          >
+            <Tilt max={web ? 6 : 12} className={web ? "rounded-[18px]" : "rounded-[2.4rem]"}>
+              {web ? <Browser screen={s} url={hostOf(c)} alt={`${t(c.name)} ${k + 1}`} /> : <Phone screen={s} alt={`${t(c.name)} ${k + 1}`} />}
+            </Tilt>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 const ease = [0.22, 1, 0.36, 1];
 const H2 = "mt-4 text-[clamp(1.9rem,3.8vw,3rem)]";
@@ -28,7 +60,6 @@ export default function CompanyPage() {
   const i = companies.indexOf(c);
   const next = companies[(i + 1) % companies.length];
   const screens = screensOf(c);
-  const web = c.mock === "web";
   const facts = [
     [pick("Sector", "القطاع"), t(c.sector)],
     [pick("Market", "السوق"), t(c.market)],
@@ -77,29 +108,28 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-8">
-        <Reveal>
-          <p className="eyebrow">{web ? pick("On the web", "على الويب") : pick("Inside the app", "من داخل التطبيق")}</p>
-          <SplitTitle lines={pick("Screens", "الشاشات")} letterClass="text-chrome" className={H2} />
-        </Reveal>
-        <div dir="ltr" className="no-scrollbar -mx-4 mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-6 sm:-mx-8 sm:px-8">
-          {screens.map((s, k) => (
-            <motion.div
-              key={k}
-              initial={{ opacity: 0, rotateY: -70, x: 60 }}
-              whileInView={{ opacity: 1, rotateY: 0, x: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.9, delay: k * 0.12, ease }}
-              style={{ transformPerspective: 1200, transformOrigin: "left center" }}
-              className={`shrink-0 snap-center ${web ? "w-[85vw] max-w-[620px]" : "w-[230px] sm:w-[260px]"}`}
-            >
-              <Tilt max={web ? 6 : 12} className={web ? "rounded-[18px]" : "rounded-[2.4rem]"}>
-                {web ? <Browser screen={s} url={hostOf(c)} alt={`${t(c.name)} ${k + 1}`} /> : <Phone screen={s} alt={`${t(c.name)} ${k + 1}`} />}
-              </Tilt>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+      {c.web?.length > 0 && (
+        <ScreenRow
+          eyebrow={pick("On the web", "على الويب")}
+          title={pick("Website", "الموقع")}
+          items={c.web}
+          web
+          c={c}
+        />
+      )}
+      <ScreenRow
+        eyebrow={pick("On the phone", "على الموبايل")}
+        title={pick("App & mobile", "التطبيق والموبايل")}
+        items={[...(c.mock === "app" ? screens : []), ...(c.mobile ?? [])]}
+        c={c}
+      />
+
+      <ProductWall
+        only={c}
+        eyebrow={pick("Product tour", "جولة في المنتج")}
+        title={t(c.name)}
+        text={t(c.tagline)}
+      />
 
       <section className="rounded-t-[40px] bg-white text-ink md:rounded-t-[64px]">
         <div className="mx-auto max-w-5xl px-4 py-24 sm:px-8 md:py-32">

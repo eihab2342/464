@@ -1,6 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 // Our work (products built and run by 646). Every text field is bilingual { ar, en }.
 // `screens` are the product screenshots, `gallery` extra brand visuals.
+// `web` / `mobile` are real screenshots of the live website (desktop / phone).
 // If `screens` is empty the site draws a built-in mock (`mock`: "web" | "app").
 // Later this list comes from the dashboard API with the same shape.
 // ─────────────────────────────────────────────────────────────
@@ -69,10 +70,10 @@ export const companies = [
       },
     ],
     market: { en: "Qatar", ar: "قطر" },
-    platforms: { en: "Android · iOS", ar: "أندرويد · آيفون" },
+    platforms: { en: "Android · iOS · Web", ar: "أندرويد · آيفون · الويب" },
     color: "#8a1538",
     mock: "app",
-    url: "", // TODO: website / store links
+    url: "https://talab-qatar.vercel.app/", // TODO: store links
     googlePlay: "",
     appStore: "",
     cover: "",
@@ -80,6 +81,13 @@ export const companies = [
       "/projects/ard-w-talab-qatar/1-home.webp",
       "/projects/ard-w-talab-qatar/2-my-ads.webp",
       "/projects/ard-w-talab-qatar/3-chat.webp",
+    ],
+    web: ["/projects/ard-w-talab-qatar/web/1-companies.webp", "/projects/ard-w-talab-qatar/web/2-directory.webp"],
+    mobile: [
+      "/projects/ard-w-talab-qatar/mobile/0-app-home.webp",
+      "/projects/ard-w-talab-qatar/mobile/1-companies.webp",
+      "/projects/ard-w-talab-qatar/mobile/3-directory.webp",
+      "/projects/ard-w-talab-qatar/mobile/2-categories.webp",
     ],
     gallery: [],
   },
@@ -148,12 +156,32 @@ export const companies = [
     appStore: "",
     cover: "",
     screens: [
-      "/projects/salemax/1-home.webp",
-      "/projects/salemax/2-services.webp",
-      "/projects/salemax/3-core-services.webp",
-      "/projects/salemax/4-journey.webp",
+      "/projects/salemax/web/1-hero.webp",
+      "/projects/salemax/web/2-services.webp",
+      "/projects/salemax/web/4-our-work.webp",
+      "/projects/salemax/web/5-journey.webp",
+    ],
+    web: [
+      "/projects/salemax/web/1-hero.webp",
+      "/projects/salemax/web/2-services.webp",
+      "/projects/salemax/web/3-core.webp",
+      "/projects/salemax/web/4-our-work.webp",
+      "/projects/salemax/web/5-journey.webp",
+      "/projects/salemax/web/6-projects.webp",
+      "/projects/salemax/web/7-solutions.webp",
+      "/projects/salemax/web/8-mobile-dev.webp",
+    ],
+    mobile: [
+      "/projects/salemax/mobile/1-hero.webp",
+      "/projects/salemax/mobile/2-services.webp",
+      "/projects/salemax/mobile/3-our-work.webp",
+      "/projects/salemax/mobile/4-mobile.webp",
+      "/projects/salemax/mobile/5-pricing.webp",
+      "/projects/salemax/mobile/6-projects.webp",
     ],
     gallery: [
+      "/projects/salemax/glow-web.webp",
+      "/projects/salemax/glow-mobile.webp",
       "/projects/salemax/banner-web.webp",
       "/projects/salemax/banner-delivery.webp",
       "/projects/salemax/banner-android.webp",

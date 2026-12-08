@@ -10,6 +10,7 @@ import { Floaters, Reveal, Section3D, SplitTitle, Stats, Tilt } from "../compone
 import { Drift, ScrollWords, VelocityMarquee } from "../components/Ambient";
 import { WorkChapters, HeroOrbit } from "../components/Group";
 import { Footer } from "../components/Layout";
+import { ProductWall } from "../components/ProductWall";
 
 const ease = [0.22, 1, 0.36, 1];
 const H2 = "mt-4 text-[clamp(1.9rem,3.8vw,3rem)]";
@@ -214,7 +215,7 @@ function About() {
 function Work() {
   const { to, ar } = useLang();
   return (
-    <section id="work" className="scroll-mt-10 rounded-t-[40px] bg-[linear-gradient(to_bottom,#0d0709_calc(100%-260px),transparent)] px-4 pb-40 pt-24 sm:px-8 md:rounded-t-[64px] md:pt-32">
+    <section id="work" className="scroll-mt-10 rounded-t-[40px] bg-[linear-gradient(to_bottom,#0d0709_calc(100%-200px),transparent)] px-4 pb-32 pt-24 sm:px-8 md:rounded-t-[64px] md:pt-32">
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-14 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
@@ -450,6 +451,7 @@ export default function Home() {
       <div className="bg-[linear-gradient(#fff_0,#fff_80px,transparent_80px)]">
         <Work />
       </div>
+      <ProductWall />
       <Expertise />
       <Values />
       <Section3D className="relative rounded-t-[40px] bg-white text-ink md:rounded-t-[64px]">

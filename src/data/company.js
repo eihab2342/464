@@ -11,7 +11,7 @@ export const company = {
   phone: "+974 0000 0000", // TODO: real phone (display)
   phoneHref: "+97400000000", // TODO: real phone (tel:)
   whatsapp: "97400000000", // TODO: real WhatsApp number (digits only)
-  city: { en: "Doha, Qatar", ar: "الدوحة، قطر" }, // TODO: real address
+  city: { en: "Zone 55, Al Rayyan — Doha, Qatar", ar: "منطقة 55، الريان — الدوحة، قطر" },
   mapUrl: "https://maps.google.com/?q=Doha,Qatar",
   linkedin: "https://www.linkedin.com/", // TODO
   logo: "/logo-646.png",
