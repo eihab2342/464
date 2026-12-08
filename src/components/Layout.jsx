@@ -40,7 +40,7 @@ export function Header() {
         <div className="hidden items-center gap-5 lg:flex">
           <LangSwitch />
           <Link to={to("/contact")} className="btn-glow !px-5 !py-2.5">
-            {ar ? "ابدأ مشروعك" : "Start a project"}
+            {ar ? "تواصل معنا" : "Contact us"}
           </Link>
         </div>
         <div className="flex items-center gap-1 lg:hidden">
@@ -58,7 +58,7 @@ export function Header() {
             </Link>
           ))}
           <Link to={to("/contact")} onClick={close} className="btn-glow mt-5 w-full">
-            {ar ? "ابدأ مشروعك" : "Start a project"}
+            {ar ? "تواصل معنا" : "Contact us"}
           </Link>
         </div>
       )}
@@ -69,7 +69,7 @@ export function Header() {
 /* Footer with the closing call-to-action */
 export function Footer({ cta = true }) {
   const { t, to, ar, pick } = useLang();
-  const hello = pick("Hello 646, I would like to discuss a project.", "مرحبًا 646، أرغب في مناقشة مشروع.");
+  const hello = pick("Hello 646, I would like to get in touch.", "مرحبًا 646، أرغب في التواصل معكم.");
   const contacts = [
     { icon: FaWhatsapp, label: company.phone, note: pick("WhatsApp", "واتساب"), href: whatsappLink(hello) },
     { icon: FiPhone, label: company.phone, note: pick("Phone", "هاتف"), href: `tel:${company.phoneHref}` },
@@ -78,10 +78,11 @@ export function Footer({ cta = true }) {
     { label: "LinkedIn", href: company.linkedin, arrow: true },
   ];
   const links = [
-    [{ en: "Services", ar: "خدماتنا" }, "/#services"],
-    [{ en: "Our work", ar: "أعمالنا" }, "/work"],
-    [{ en: "Process", ar: "طريقة العمل" }, "/#process"],
     [{ en: "About", ar: "من نحن" }, "/#about"],
+    [{ en: "Our companies", ar: "شركاتنا" }, "/companies"],
+    [{ en: "Ard w Talab Qatar", ar: "عرض وطلب قطر" }, "/companies/ard-w-talab-qatar"],
+    [{ en: "SaleMax", ar: "سيل ماكس" }, "/companies/salemax"],
+    [{ en: "Values", ar: "قيمنا" }, "/#values"],
     [{ en: "Contact", ar: "تواصل معنا" }, "/contact"],
   ];
 
@@ -91,9 +92,9 @@ export function Footer({ cta = true }) {
         {cta && (
           <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:items-end">
             <Reveal>
-              <p className="eyebrow mb-6">{pick("Your first consultation is free", "الاستشارة الأولى مجانية")}</p>
+              <p className="eyebrow mb-6">{pick("Partnerships · Investment · Careers", "شراكات · استثمار · توظيف")}</p>
               <SplitTitle
-                lines={ar ? ["لنبنِ", "منتجك", "القادم."] : ["Let's build", "your next", "product."]}
+                lines={ar ? ["لنصنع", "المستقبل", "معًا."] : ["Let's build", "the future", "together."]}
                 letterClass="text-chrome"
                 className="text-[clamp(2rem,4.4vw,3.5rem)]"
               />
@@ -119,7 +120,7 @@ export function Footer({ cta = true }) {
                 ))}
               </ul>
               <Link to={to("/contact")} className="btn-glow mt-6 w-full !py-4">
-                {pick("Request a quote", "اطلب عرض سعر")}
+                {pick("Get in touch", "تواصل معنا")}
               </Link>
             </Reveal>
           </div>
@@ -166,7 +167,7 @@ export function WhatsAppFab() {
   const { pick } = useLang();
   return (
     <a
-      href={whatsappLink(pick("Hello 646, I would like to discuss a project.", "مرحبًا 646، أرغب في مناقشة مشروع."))}
+      href={whatsappLink(pick("Hello 646, I would like to get in touch.", "مرحبًا 646، أرغب في التواصل معكم."))}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp"

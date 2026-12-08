@@ -237,6 +237,12 @@
   .orbit-spin {
     animation: ring-spin 22s linear infinite;
   }
+  .orbit-2d {
+    animation: gear-spin 40s linear infinite;
+  }
+  .orbit-2d-counter {
+    animation: gear-spin 40s linear infinite reverse;
+  }
   .emblem-swing {
     animation: emblem-swing 9s ease-in-out infinite;
   }
@@ -303,7 +309,9 @@
   .cube-3d,
   .rings-3d,
   .gear-spin,
-  .gear-spin-rev {
+  .gear-spin-rev,
+  .orbit-2d,
+  .orbit-2d-counter {
     animation: none;
   }
 }

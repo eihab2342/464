@@ -7,6 +7,16 @@ import { useLang } from "../lib/i18n";
 import { Tilt } from "./motion";
 import { Browser, Phone, screensOf } from "./Mocks";
 
+/* Company logo on a white tile */
+export function CompanyBadge({ company, className = "h-14 w-14", full = false }) {
+  const src = full ? company.logo : company.mark ?? company.logo;
+  return (
+    <span className={`grid shrink-0 place-items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_10px_30px_-12px_#000] ${className}`}>
+      <img src={src} alt={typeof company.name === "object" ? company.name.en : company.name} className="h-full w-full object-contain" loading="lazy" />
+    </span>
+  );
+}
+
 /* Domain shown in the browser frame */
 export const hostOf = (p) => (p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : `${p.slug}.com`);
 
@@ -53,7 +63,7 @@ export function ProjectCard({ project, large = false }) {
   return (
     <Tilt max={8} className="h-full rounded-[28px]">
       <Link
-        to={to(`/work/${project.slug}`)}
+        to={to(`/companies/${project.slug}`)}
         className="group block h-full overflow-hidden rounded-[28px] border border-white/10 bg-ink-2 transition-colors hover:border-white/30"
       >
         <div className={`${large ? "aspect-[16/9]" : "aspect-[16/10]"} overflow-hidden bg-black`}>
@@ -63,10 +73,8 @@ export function ProjectCard({ project, large = false }) {
         </div>
         <div className="flex items-end justify-between gap-4 p-6 md:p-8">
           <div>
-            <p className="eyebrow mb-2 !tracking-[0.2em]">
-              {t(project.category)}
-              {project.status !== "live" && <span className="ms-2 text-accent">· {ar ? "قيد التطوير" : "In development"}</span>}
-            </p>
+            {project.logo && <CompanyBadge company={project} className="mb-5 h-12 w-12" />}
+            <p className="eyebrow mb-2 !tracking-[0.2em]">{t(project.sector)}</p>
             <h3 className={`${large ? "text-xl md:text-3xl" : "text-lg"} font-semibold uppercase leading-tight`}>{t(project.name)}</h3>
             {large && <p className="mt-3 max-w-xl text-sm leading-relaxed text-mist md:text-base">{t(project.tagline)}</p>}
             <PlatformIcons project={project} className="mt-3 text-mist" />
@@ -108,7 +116,7 @@ export function RingCarousel({ projects }) {
           {panels.map(({ p, i }, k) => (
             <Link
               key={k}
-              to={to(`/work/${p.slug}`)}
+              to={to(`/companies/${p.slug}`)}
               aria-label={p.slug}
               className="absolute overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl transition-[filter] hover:brightness-125"
               style={{
@@ -180,7 +188,7 @@ export function ProjectLinks({ project }) {
 }
 
 /* Big interactive showcase on the project page */
-export function Showcase({ project }) {
+export function Showcase({ project, compact = false }) {
   const screens = screensOf(project);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -195,7 +203,7 @@ export function Showcase({ project }) {
   return (
     <div
       dir="ltr"
-      className="relative flex h-[440px] items-center justify-center overflow-hidden sm:h-[560px] md:h-[640px]"
+      className={`relative flex items-center justify-center overflow-hidden ${compact ? "h-[380px] sm:h-[460px] md:h-[540px]" : "h-[440px] sm:h-[560px] md:h-[640px]"}`}
       style={{ perspective: 1600 }}
       onPointerMove={onMove}
       onPointerLeave={() => {
@@ -220,8 +228,8 @@ export function Showcase({ project }) {
           </div>
         </motion.div>
       ) : (
-        <motion.div className="relative aspect-[720/1528] h-[66%]" style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}>
-          <div className="orbit-spin absolute inset-0 [--r:175px] sm:[--r:220px] md:[--r:265px]" style={{ transformStyle: "preserve-3d" }}>
+        <motion.div className={`relative aspect-[720/1528] ${compact ? "h-[58%]" : "h-[66%]"}`} style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}>
+          <div className={`orbit-spin absolute inset-0 ${compact ? "[--r:140px] sm:[--r:170px] md:[--r:200px]" : "[--r:175px] sm:[--r:220px] md:[--r:265px]"}`} style={{ transformStyle: "preserve-3d" }}>
             {screens.slice(0, 4).map((s, i, arr) => (
               <div
                 key={i}

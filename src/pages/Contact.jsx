@@ -2,7 +2,10 @@ import { useEffect, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiMail, FiMapPin, FiPhone, FiSend, FiShield } from "react-icons/fi";
 import { useLang } from "../lib/i18n";
-import { company, contactForm, whatsappLink } from "../data/company";
+import { Link } from "react-router-dom";
+import { company, contactTopics, whatsappLink } from "../data/company";
+import { companies } from "../data/companies";
+import { CompanyBadge } from "../components/Project";
 import { Reveal, SplitTitle } from "../components/motion";
 import { Footer } from "../components/Layout";
 
@@ -37,27 +40,25 @@ function Choice({ options, value, onChange, multi }) {
 }
 
 export default function Contact() {
-  const { t, ar, lang, pick } = useLang();
-  const [form, setForm] = useState({ name: "", company: "", country: "", phone: "", email: "", types: [], budget: "", details: "" });
+  const { t, ar, lang, pick, to } = useLang();
+  const [form, setForm] = useState({ name: "", company: "", phone: "", email: "", topic: "", details: "" });
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e?.target ? e.target.value : e }));
 
   useEffect(() => {
-    document.title = ar ? "اطلب عرض سعر | 646 للحلول البرمجية" : "Request a quote | 646 For Software Solutions";
+    document.title = ar ? "تواصل معنا | 646" : "Contact | 646";
   }, [ar]);
 
   const message = () =>
     [
-      pick("Hello 646, I would like a quote for a project.", "مرحبًا 646، أرغب في عرض سعر لمشروع."),
+      pick("Hello 646, I would like to get in touch.", "مرحبًا 646، أرغب في التواصل معكم."),
       "",
       `${pick("Name", "الاسم")}: ${form.name}`,
       form.company && `${pick("Company", "الشركة")}: ${form.company}`,
-      form.country && `${pick("Country", "الدولة")}: ${form.country}`,
       `${pick("Phone", "الجوال")}: ${form.phone}`,
       form.email && `${pick("Email", "البريد")}: ${form.email}`,
-      form.types.length > 0 && `${pick("Project type", "نوع المشروع")}: ${form.types.join("، ")}`,
-      form.budget && `${pick("Budget", "الميزانية")}: ${form.budget}`,
+      form.topic && `${pick("Topic", "الموضوع")}: ${form.topic}`,
       "",
-      `${pick("Details", "التفاصيل")}: ${form.details}`,
+      `${pick("Message", "الرسالة")}: ${form.details}`,
     ]
       .filter((x) => typeof x === "string")
       .join("\n");
@@ -67,7 +68,7 @@ export default function Contact() {
     e.preventDefault();
     window.open(whatsappLink(message()), "_blank", "noopener");
   };
-  const mailto = `mailto:${company.email}?subject=${encodeURIComponent(pick("Project quote request", "طلب عرض سعر لمشروع"))}&body=${encodeURIComponent(message())}`;
+  const mailto = `mailto:${company.email}?subject=${encodeURIComponent(form.topic || pick("Message to 646", "رسالة إلى 646"))}&body=${encodeURIComponent(message())}`;
 
   const Label = ({ children }) => <span className="mb-2 block text-sm text-mist">{children}</span>;
 
@@ -75,8 +76,8 @@ export default function Contact() {
     <main className="pt-28 md:pt-36">
       <section className="mx-auto max-w-7xl px-4 sm:px-8">
         <Reveal>
-          <p className="eyebrow">{pick("Free consultation · Fixed quote", "استشارة مجانية · عرض سعر واضح")}</p>
-          <SplitTitle key={lang} as="h1" onMount lines={pick(["Start your", "project"], ["ابدأ", "مشروعك"])} letterClass="text-chrome-light" className="mt-6 text-[clamp(2rem,4.6vw,3.75rem)]" />
+          <p className="eyebrow">{pick("Partnerships · Investment · Careers · Media", "شراكات · استثمار · توظيف · إعلام")}</p>
+          <SplitTitle key={lang} as="h1" onMount lines={pick(["Get in", "touch"], ["تواصل", "معنا"])} letterClass="text-chrome-light" className="mt-6 text-[clamp(2rem,4.6vw,3.75rem)]" />
         </Reveal>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
@@ -98,37 +99,20 @@ export default function Contact() {
                 <Label>{pick("Email", "البريد الإلكتروني")}</Label>
                 <input type="email" dir="ltr" value={form.email} onChange={set("email")} className={`${field} rtl:text-right`} autoComplete="email" />
               </label>
-              <label className="block sm:col-span-2">
-                <Label>{pick("Country", "الدولة")}</Label>
-                <select value={form.country} onChange={set("country")} className={`${field} appearance-none`}>
-                  <option value="" className="bg-ink">
-                    {pick("Select a country", "اختر الدولة")}
-                  </option>
-                  {contactForm.countries.map((c) => (
-                    <option key={c.en} value={t(c)} className="bg-ink">
-                      {t(c)}
-                    </option>
-                  ))}
-                </select>
-              </label>
             </div>
             <fieldset>
-              <legend className="mb-3 text-sm text-mist">{pick("What do you need?", "ماذا تحتاج؟")}</legend>
-              <Choice options={contactForm.types} value={form.types} onChange={set("types")} multi />
-            </fieldset>
-            <fieldset>
-              <legend className="mb-3 text-sm text-mist">{pick("Estimated budget", "الميزانية التقريبية")}</legend>
-              <Choice options={contactForm.budgets} value={form.budget} onChange={set("budget")} />
+              <legend className="mb-3 text-sm text-mist">{pick("What is it about?", "بخصوص ماذا؟")}</legend>
+              <Choice options={contactTopics} value={form.topic} onChange={set("topic")} />
             </fieldset>
             <label className="block">
-              <Label>{pick("Tell us about your project *", "أخبرنا عن مشروعك *")}</Label>
+              <Label>{pick("Your message *", "رسالتك *")}</Label>
               <textarea
                 required
                 rows={5}
                 value={form.details}
                 onChange={set("details")}
                 className={field}
-                placeholder={pick("The idea, who it is for and the main features…", "الفكرة والفئة المستهدفة وأهم المزايا…")}
+                placeholder={pick("How can we help?", "كيف يمكننا مساعدتك؟")}
               />
             </label>
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -141,7 +125,7 @@ export default function Contact() {
             </div>
             <p className="flex items-center gap-2 text-xs text-slate">
               <FiShield className="h-4 w-4 shrink-0 text-accent" />
-              {pick("Your idea stays confidential. We sign an NDA before discussing details.", "فكرتك في أمان. نوقّع اتفاقية سرية قبل مناقشة التفاصيل.")}
+              {pick("Your details stay private and are only used to reply to you.", "بياناتك في أمان ولا تُستخدم إلا للرد عليك.")}
             </p>
           </form>
 
@@ -150,7 +134,7 @@ export default function Contact() {
               <p className="eyebrow !text-white/60">{pick("Fastest reply", "أسرع رد")}</p>
               <p className="mt-3 text-2xl font-semibold">{pick("Chat with us on WhatsApp", "تواصل معنا عبر واتساب")}</p>
               <a
-                href={whatsappLink(pick("Hello 646, I would like to discuss a project.", "مرحبًا 646، أرغب في مناقشة مشروع."))}
+                href={whatsappLink(pick("Hello 646, I would like to get in touch.", "مرحبًا 646، أرغب في التواصل معكم."))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 font-medium text-white"
@@ -182,19 +166,20 @@ export default function Contact() {
               ))}
             </ul>
             <div className="rounded-[32px] border border-white/10 p-8">
-              <p className="font-semibold">{pick("What happens next?", "ماذا يحدث بعد ذلك؟")}</p>
-              <ol className="mt-4 space-y-3 text-sm text-mist">
-                {[
-                  pick("We reply to schedule a free discovery call.", "نرد عليك لتحديد موعد جلسة استكشاف مجانية."),
-                  pick("We study your idea and suggest the best solution.", "ندرس فكرتك ونقترح أفضل حل."),
-                  pick("You receive a clear scope, timeline and quote.", "تستلم نطاق عمل وجدولًا زمنيًا وعرض سعر واضحًا."),
-                ].map((s, i) => (
-                  <li key={i} className="flex gap-3">
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-white/30 text-xs text-white">{i + 1}</span>
-                    {s}
+              <p className="font-semibold">{pick("Our companies", "شركاتنا")}</p>
+              <ul className="mt-4 space-y-3">
+                {companies.map((c) => (
+                  <li key={c.slug}>
+                    <Link to={to(`/companies/${c.slug}`)} className="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-white/5">
+                      <CompanyBadge company={c} className="h-11 w-11" />
+                      <span>
+                        <span className="block text-sm font-semibold text-white">{t(c.name)}</span>
+                        <span className="block text-xs text-slate">{t(c.sector)}</span>
+                      </span>
+                    </Link>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </div>
           </aside>
         </div>
