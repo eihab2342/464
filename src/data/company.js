@@ -36,7 +36,7 @@ export const hero = {
   },
   text: {
     en: "We design, build and run digital platforms from Qatar — from Ard w Talab Qatar, the classifieds marketplace, to SaleMax, the home of websites and mobile apps.",
-    ar: "نصمّم ونطوّر ونشغّل منصات رقمية من قطر — من عرض وطلب قطر، سوق الإعلانات المبوبة، إلى سيل ماكس لصناعة المواقع وتطبيقات الموبايل.",
+    ar: "نصمّم ونطوّر ونشغّل منصات رقمية من قطر — من عرض وطلب قطر، تطبيق البيع والشراء، إلى سيل ماكس لصناعة المواقع وتطبيقات الموبايل.",
   },
   primary: { en: "See our work", ar: "شاهد أعمالنا" },
   secondary: { en: "Who we are", ar: "من نحن" },
@@ -121,7 +121,7 @@ export const expertise = [
     title: { en: "Marketplaces", ar: "الأسواق الإلكترونية" },
     text: {
       en: "Classifieds, offers and requests, chat and payments — the engine of a living marketplace.",
-      ar: "إعلانات مبوبة وعروض وطلبات ومحادثات ومدفوعات — محرك سوق حيّ.",
+      ar: "إعلانات بيع وشراء وعروض وطلبات ومحادثات ومدفوعات — محرك سوق حيّ.",
     },
   },
   {

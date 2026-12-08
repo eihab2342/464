@@ -10,14 +10,14 @@ export const companies = [
     slug: "ard-w-talab-qatar",
     name: { en: "Ard w Talab Qatar", ar: "عرض وطلب قطر" },
     logo: "/projects/ard-w-talab-qatar/logo.png",
-    sector: { en: "Classifieds marketplace", ar: "سوق إعلانات مبوبة" },
+    sector: { en: "Classifieds marketplace", ar: "تطبيق بيع وشراء" },
     tagline: {
       en: "Qatar's marketplace to post, find and ask for anything.",
       ar: "سوق قطر لعرض أي شيء وطلبه والعثور عليه.",
     },
     about: {
       en: "Ard w Talab Qatar is a classifieds marketplace that brings buyers, sellers and businesses in Qatar together in one app. People post what they sell or rent, ask for what they need, browse categories from property to vehicles, chat and make price offers directly — while businesses build their presence with stories, banners and ad packages.",
-      ar: "عرض وطلب قطر سوق للإعلانات المبوبة يجمع المشترين والبائعين والشركات في قطر داخل تطبيق واحد. ينشر الناس ما يبيعونه أو يؤجرونه، ويطلبون ما يحتاجونه، ويتصفحون الأقسام من العقارات إلى المركبات، ويتحاورون ويقدّمون عروض الأسعار مباشرة — بينما تبني الشركات حضورها عبر الحالات والبانرات وباقات الإعلانات.",
+      ar: "عرض وطلب قطر تطبيق للبيع والشراء يجمع المشترين والبائعين والشركات في قطر داخل تطبيق واحد. ينشر الناس ما يبيعونه أو يؤجرونه، ويطلبون ما يحتاجونه، ويتصفحون الأقسام من العقارات إلى المركبات، ويتحاورون ويقدّمون عروض الأسعار مباشرة — بينما تبني الشركات حضورها عبر الحالات والبانرات وباقات الإعلانات.",
     },
     highlights: [
       { en: "Offers & requests", ar: "عروض وطلبات" },
