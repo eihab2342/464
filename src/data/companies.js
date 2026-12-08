@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Companies of the 646 group. Every text field is bilingual { ar, en }.
+// Our work (products built and run by 646). Every text field is bilingual { ar, en }.
 // `screens` are the product screenshots, `gallery` extra brand visuals.
 // If `screens` is empty the site draws a built-in mock (`mock`: "web" | "app").
 // Later this list comes from the dashboard API with the same shape.
@@ -16,8 +16,8 @@ export const companies = [
       ar: "سوق قطر لعرض أي شيء وطلبه والعثور عليه.",
     },
     about: {
-      en: "Ard w Talab Qatar runs a classifieds marketplace that brings buyers, sellers and businesses in Qatar together in one app. People post what they sell or rent, ask for what they need, browse categories from property to vehicles, chat and make price offers directly — while businesses build their presence with stories, banners and ad packages.",
-      ar: "عرض وطلب قطر شركة تدير سوقًا للإعلانات المبوبة يجمع المشترين والبائعين والشركات في قطر داخل تطبيق واحد. ينشر الناس ما يبيعونه أو يؤجرونه، ويطلبون ما يحتاجونه، ويتصفحون الأقسام من العقارات إلى المركبات، ويتحاورون ويقدّمون عروض الأسعار مباشرة — بينما تبني الشركات حضورها عبر الحالات والبانرات وباقات الإعلانات.",
+      en: "Ard w Talab Qatar is a classifieds marketplace that brings buyers, sellers and businesses in Qatar together in one app. People post what they sell or rent, ask for what they need, browse categories from property to vehicles, chat and make price offers directly — while businesses build their presence with stories, banners and ad packages.",
+      ar: "عرض وطلب قطر سوق للإعلانات المبوبة يجمع المشترين والبائعين والشركات في قطر داخل تطبيق واحد. ينشر الناس ما يبيعونه أو يؤجرونه، ويطلبون ما يحتاجونه، ويتصفحون الأقسام من العقارات إلى المركبات، ويتحاورون ويقدّمون عروض الأسعار مباشرة — بينما تبني الشركات حضورها عبر الحالات والبانرات وباقات الإعلانات.",
     },
     highlights: [
       { en: "Offers & requests", ar: "عروض وطلبات" },
@@ -95,11 +95,11 @@ export const companies = [
     },
     about: {
       en: "SaleMax designs and develops websites and mobile apps — from business websites and online stores to iPhone and Android apps. It takes each idea from the first conversation to launch: understanding the business, designing the experience, building and connecting it, then launching with room to grow.",
-      ar: "سيل ماكس شركة تصمّم وتطوّر المواقع الإلكترونية وتطبيقات الموبايل — من مواقع الشركات والمتاجر الإلكترونية إلى تطبيقات iPhone وAndroid. تأخذ كل فكرة من أول حديث حتى الإطلاق: فهم النشاط، ثم تصميم التجربة، ثم التطوير والربط، ثم الإطلاق مع مساحة للنمو.",
+      ar: "سيل ماكس تصمّم وتطوّر المواقع الإلكترونية وتطبيقات الموبايل — من مواقع الشركات والمتاجر الإلكترونية إلى تطبيقات آيفون وأندرويد. تأخذ كل فكرة من أول حديث حتى الإطلاق: فهم النشاط، ثم تصميم التجربة، ثم التطوير والربط، ثم الإطلاق مع مساحة للنمو.",
     },
     highlights: [
       { en: "Websites", ar: "مواقع إلكترونية" },
-      { en: "iPhone & Android apps", ar: "تطبيقات iPhone وAndroid" },
+      { en: "iPhone & Android apps", ar: "تطبيقات آيفون وأندرويد" },
       { en: "Idea to launch", ar: "من الفكرة للإطلاق" },
     ],
     offering: [
@@ -114,7 +114,7 @@ export const companies = [
         title: { en: "Mobile app development", ar: "تطوير تطبيقات الموبايل" },
         text: {
           en: "iPhone and Android apps for shopping, booking, delivery and services.",
-          ar: "تطبيقات iPhone وAndroid للتسوق والحجز والتوصيل والخدمات.",
+          ar: "تطبيقات آيفون وأندرويد للتسوق والحجز والتوصيل والخدمات.",
         },
       },
       {
@@ -164,4 +164,4 @@ export const companies = [
   },
 ];
 
-export const getCompany = (slug) => companies.find((c) => c.slug === slug);
+export const getCompany = (slug) => companies.find((c) => c.slug === (slug === "sell-max" ? "salemax" : slug));

@@ -79,10 +79,11 @@ export function Footer({ cta = true }) {
   ];
   const links = [
     [{ en: "About", ar: "من نحن" }, "/#about"],
-    [{ en: "Our companies", ar: "شركاتنا" }, "/companies"],
-    [{ en: "Ard w Talab Qatar", ar: "عرض وطلب قطر" }, "/companies/ard-w-talab-qatar"],
-    [{ en: "SaleMax", ar: "سيل ماكس" }, "/companies/salemax"],
-    [{ en: "Values", ar: "قيمنا" }, "/#values"],
+    [{ en: "Our work", ar: "أعمالنا" }, "/work"],
+    [{ en: "Ard w Talab Qatar", ar: "عرض وطلب قطر" }, "/work/ard-w-talab-qatar"],
+    [{ en: "SaleMax", ar: "سيل ماكس" }, "/work/salemax"],
+    [{ en: "Expertise", ar: "خبراتنا" }, "/#expertise"],
+    [{ en: "How we work", ar: "كيف نعمل" }, "/#process"],
     [{ en: "Contact", ar: "تواصل معنا" }, "/contact"],
   ];
 

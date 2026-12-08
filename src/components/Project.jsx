@@ -11,8 +11,8 @@ import { Browser, Phone, screensOf } from "./Mocks";
 export function CompanyBadge({ company, className = "h-14 w-14", full = false }) {
   const src = full ? company.logo : company.mark ?? company.logo;
   return (
-    <span className={`grid shrink-0 place-items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_10px_30px_-12px_#000] ${className}`}>
-      <img src={src} alt={typeof company.name === "object" ? company.name.en : company.name} className="h-full w-full object-contain" loading="lazy" />
+    <span className={`flex shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_10px_30px_-12px_#000] ${className}`}>
+      <img src={src} alt={typeof company.name === "object" ? company.name.en : company.name} className="max-h-full max-w-full object-contain" loading="lazy" />
     </span>
   );
 }
@@ -63,7 +63,7 @@ export function ProjectCard({ project, large = false }) {
   return (
     <Tilt max={8} className="h-full rounded-[28px]">
       <Link
-        to={to(`/companies/${project.slug}`)}
+        to={to(`/work/${project.slug}`)}
         className="group block h-full overflow-hidden rounded-[28px] border border-white/10 bg-ink-2 transition-colors hover:border-white/30"
       >
         <div className={`${large ? "aspect-[16/9]" : "aspect-[16/10]"} overflow-hidden bg-black`}>
@@ -116,7 +116,7 @@ export function RingCarousel({ projects }) {
           {panels.map(({ p, i }, k) => (
             <Link
               key={k}
-              to={to(`/companies/${p.slug}`)}
+              to={to(`/work/${p.slug}`)}
               aria-label={p.slug}
               className="absolute overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl transition-[filter] hover:brightness-125"
               style={{

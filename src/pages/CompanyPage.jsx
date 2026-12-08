@@ -33,7 +33,7 @@ export default function CompanyPage() {
     [pick("Sector", "القطاع"), t(c.sector)],
     [pick("Market", "السوق"), t(c.market)],
     [pick("Platforms", "المنصات"), t(c.platforms)],
-    [pick("Parent company", "الشركة الأم"), "646"],
+    [pick("Status", "الحالة"), pick("Live", "قائم ويعمل")],
   ];
 
   return (
@@ -41,12 +41,12 @@ export default function CompanyPage() {
       <section className="relative overflow-hidden pb-16 pt-28 md:pt-36">
         <div className="pointer-events-none absolute inset-0 opacity-60" style={{ background: `radial-gradient(800px 500px at 80% 20%, ${c.color}66, transparent 70%)` }} />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
-          <Link to={to("/companies")} className="eyebrow -my-3 inline-flex items-center gap-2 py-3 hover:text-white">
-            <FiArrowLeft className="h-3.5 w-3.5 rtl:-scale-x-100" /> {pick("All companies", "كل الشركات")}
+          <Link to={to("/work")} className="eyebrow -my-3 inline-flex items-center gap-2 py-3 hover:text-white">
+            <FiArrowLeft className="h-3.5 w-3.5 rtl:-scale-x-100" /> {pick("All work", "كل الأعمال")}
           </Link>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="mt-8 flex items-center gap-4">
             <CompanyBadge company={c} full className="h-14 w-36 !rounded-xl md:h-16 md:w-44" />
-            <span className="chip">{pick("A 646 company", "شركة تابعة لـ 646")}</span>
+            <span className="chip">{t(c.sector)}</span>
           </motion.div>
           <SplitTitle key={c.slug + lang} as="h1" onMount lines={t(c.name)} letterClass="text-chrome-light" className="mt-6 text-[clamp(2rem,4.6vw,3.75rem)]" />
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
@@ -104,10 +104,10 @@ export default function CompanyPage() {
       <section className="rounded-t-[40px] bg-white text-ink md:rounded-t-[64px]">
         <div className="mx-auto max-w-5xl px-4 py-24 sm:px-8 md:py-32">
           <Reveal className="grid gap-8 md:grid-cols-[1fr_2fr]">
-            <p className="eyebrow !text-black/50">{pick("About the company", "عن الشركة")}</p>
+            <p className="eyebrow !text-black/50">{pick("Overview", "نبذة")}</p>
             <p className="text-base leading-relaxed text-black/75 md:text-xl">{t(c.about)}</p>
           </Reveal>
-          <SplitTitle lines={pick("What it offers", "ماذا تقدم")} letterClass="text-brand-grad" className="mt-24 text-center text-[clamp(1.9rem,3.8vw,3rem)]" />
+          <SplitTitle lines={pick("Key features", "أبرز المزايا")} letterClass="text-brand-grad" className="mt-24 text-center text-[clamp(1.9rem,3.8vw,3rem)]" />
           <div className="mt-14">
             <NumberedRows items={c.offering.map((f) => ({ title: t(f.title), text: t(f.text) }))} />
           </div>
@@ -116,7 +116,7 @@ export default function CompanyPage() {
         {c.gallery?.length > 0 && (
           <div className="bg-ink pb-4 pt-20">
             <Reveal className="mx-auto mb-10 max-w-7xl px-4 sm:px-8">
-              <p className="eyebrow">{pick("From the brand", "من هوية الشركة")}</p>
+              <p className="eyebrow">{pick("From the brand", "من الهوية البصرية")}</p>
               <SplitTitle lines={t(c.name)} letterClass="text-chrome" className={H2} />
             </Reveal>
             <GalleryStrip images={c.gallery} />
@@ -146,13 +146,13 @@ export default function CompanyPage() {
               </div>
             </Reveal>
             <Link
-              to={to(`/companies/${next.slug}`)}
+              to={to(`/work/${next.slug}`)}
               className="group mt-4 flex items-center justify-between gap-4 rounded-[32px] border border-white/10 p-6 text-white transition-colors hover:border-white/40 md:p-8"
             >
               <div className="flex items-center gap-4">
                 <CompanyBadge company={next} className="h-12 w-12" />
                 <div>
-                  <p className="eyebrow">{pick("Next company", "الشركة التالية")}</p>
+                  <p className="eyebrow">{pick("Next project", "المشروع التالي")}</p>
                   <p className="mt-1 text-lg font-semibold uppercase md:text-2xl">{t(next.name)}</p>
                 </div>
               </div>

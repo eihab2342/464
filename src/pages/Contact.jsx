@@ -166,11 +166,11 @@ export default function Contact() {
               ))}
             </ul>
             <div className="rounded-[32px] border border-white/10 p-8">
-              <p className="font-semibold">{pick("Our companies", "شركاتنا")}</p>
+              <p className="font-semibold">{pick("Our work", "أعمالنا")}</p>
               <ul className="mt-4 space-y-3">
                 {companies.map((c) => (
                   <li key={c.slug}>
-                    <Link to={to(`/companies/${c.slug}`)} className="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-white/5">
+                    <Link to={to(`/work/${c.slug}`)} className="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-white/5">
                       <CompanyBadge company={c} className="h-11 w-11" />
                       <span>
                         <span className="block text-sm font-semibold text-white">{t(c.name)}</span>

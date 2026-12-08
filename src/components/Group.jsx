@@ -7,7 +7,7 @@ import { CompanyBadge, Showcase } from "./Project";
 
 const ease = [0.22, 1, 0.36, 1];
 
-/* ── Hero: company logos orbiting the 646 emblem ─────────────── */
+/* ── Hero: product logos orbiting the 646 emblem ─────────────── */
 export function HeroOrbit({ companies }) {
   return (
     <div className="pointer-events-none absolute inset-[2%] z-10" aria-hidden="true">
@@ -31,74 +31,7 @@ export function HeroOrbit({ companies }) {
   );
 }
 
-/* ── Group structure: 646 → companies ─────────────────────────── */
-export function GroupTree({ companies, dark = false }) {
-  const { t, to, ar } = useLang();
-  const n = companies.length;
-  const xs = companies.map((_, i) => ((i + 0.5) / n) * 100);
-  const line = dark ? "#ffffff33" : "#0d070926";
-  const draw = {
-    initial: { pathLength: 0 },
-    whileInView: { pathLength: 1 },
-    viewport: { once: true, margin: "-80px" },
-    transition: { duration: 1.2, ease },
-  };
-
-  return (
-    <div className="relative mx-auto max-w-4xl">
-      {/* top node */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, ease }}
-        className="relative z-10 mx-auto flex w-fit flex-col items-center"
-      >
-        <img src="/logo-646.png" alt="646" className="h-24 w-24 rounded-full bg-white p-1 shadow-[0_0_0_8px_#68031314,0_20px_50px_-15px_#680313aa] md:h-28 md:w-28" />
-        <p className={`mt-3 text-sm font-semibold ${dark ? "text-white" : "text-ink"}`}>{ar ? "646 · الشركة الأم" : "646 · Parent company"}</p>
-      </motion.div>
-
-      {/* connectors */}
-      <svg className="pointer-events-none absolute inset-x-0 top-[120px] h-[90px] w-full md:top-[136px]" viewBox="0 0 100 90" preserveAspectRatio="none" aria-hidden="true">
-        <motion.path d="M50 0 V45" stroke={line} strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none" {...draw} />
-        <motion.path d={`M${xs[0]} 45 H${xs[n - 1]}`} stroke={line} strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none" {...draw} transition={{ ...draw.transition, delay: 0.5 }} />
-        {xs.map((x) => (
-          <motion.path key={x} d={`M${x} 45 V90`} stroke="#e0405a" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none" {...draw} transition={{ ...draw.transition, delay: 0.9 }} />
-        ))}
-      </svg>
-
-      {/* company nodes */}
-      <div className="relative mt-[100px] grid gap-4 md:mt-[100px]" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-        {companies.map((c, i) => (
-          <motion.div
-            key={c.slug}
-            initial={{ opacity: 0, y: 30, rotateX: -40 }}
-            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.9, delay: 1 + i * 0.15, ease }}
-            style={{ transformPerspective: 1000 }}
-          >
-            <Link
-              to={to(`/companies/${c.slug}`)}
-              className={`group flex h-full flex-col items-center rounded-[24px] border p-5 text-center transition-colors md:p-7 ${
-                dark ? "border-white/10 bg-ink-2 hover:border-white/40" : "border-black/10 bg-white hover:border-brand/40"
-              }`}
-            >
-              <CompanyBadge company={c} full className="h-14 w-32 !rounded-xl md:h-16 md:w-40" />
-              <p className={`mt-4 text-base font-semibold md:text-lg ${dark ? "text-white" : "text-ink"}`}>{t(c.name)}</p>
-              <p className={`mt-1 text-xs md:text-sm ${dark ? "text-mist" : "text-black/55"}`}>{t(c.sector)}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent">
-                {ar ? "صفحة الشركة" : "Company page"} <FiArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
-              </span>
-            </Link>
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ── Big company panels that stack on scroll ─────────────────── */
+/* ── Big work panels that stack on scroll ─────────────────── */
 function Chapter({ company, index, total, progress }) {
   const { t, to, ar } = useLang();
   const last = index === total - 1;
@@ -135,8 +68,8 @@ function Chapter({ company, index, total, progress }) {
               ))}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to={to(`/companies/${company.slug}`)} className="btn-glow">
-                {ar ? "تعرّف على الشركة" : "Discover the company"} <FiArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+              <Link to={to(`/work/${company.slug}`)} className="btn-glow">
+                {ar ? "اكتشف المشروع" : "Explore the project"} <FiArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
               </Link>
               {company.url && (
                 <a href={company.url} target="_blank" rel="noopener noreferrer" className="btn-ghost">
@@ -155,7 +88,7 @@ function Chapter({ company, index, total, progress }) {
   );
 }
 
-export function CompanyChapters({ companies }) {
+export function WorkChapters({ companies }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   return (

@@ -24,7 +24,7 @@
   }
   body {
     margin: 0;
-    background: var(--color-ink);
+    background: transparent; /* lets the fixed ambient layer show */
     color: #fff;
     font-family: "Alexandria", var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -144,6 +144,38 @@
     background: linear-gradient(#fff, #e2c3c9);
     -webkit-background-clip: text;
     background-clip: text;
+  }
+  .text-brand-grad-light {
+    color: transparent;
+    background: linear-gradient(100deg, #ff8aa0, #e0405a 55%, #b3223b);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #e0405a88;
+  }
+  .text-outline-dark {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #68031333;
+  }
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .ambient-blob {
+    animation: blob-float 22s ease-in-out infinite;
+  }
+  .ambient-blob-2 {
+    animation: blob-float 28s ease-in-out infinite reverse;
+  }
+  .ambient-bob {
+    animation: bob 9s ease-in-out infinite;
+  }
+  .ambient-dust {
+    animation: dust-rise linear infinite;
+  }
+  .scroll-cue {
+    animation: scroll-cue 1.8s ease-in-out infinite;
   }
   .text-brand-grad {
     color: transparent;
@@ -299,6 +331,27 @@
   to { transform: translateX(320%) skewX(-20deg); }
 }
 
+@keyframes blob-float {
+  0%, to { translate: 0 0; scale: 1; }
+  33% { translate: 6vw 4vh; scale: 1.12; }
+  66% { translate: -4vw 6vh; scale: 0.92; }
+}
+@keyframes bob {
+  0%, to { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+@keyframes dust-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(0); opacity: 0; }
+  40% { opacity: 1; }
+  to { transform: translateY(10px); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .sweep::after,
@@ -311,7 +364,12 @@
   .gear-spin,
   .gear-spin-rev,
   .orbit-2d,
-  .orbit-2d-counter {
+  .orbit-2d-counter,
+  .ambient-blob,
+  .ambient-blob-2,
+  .ambient-bob,
+  .ambient-dust,
+  .scroll-cue {
     animation: none;
   }
 }
