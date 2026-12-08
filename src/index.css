@@ -373,3 +373,19 @@
     animation: none;
   }
 }
+
+/* iPhone Pro style frame (Mocks.jsx) */
+.phone-body {
+  background: linear-gradient(135deg, #8a8a90 0%, #3a3a3e 12%, #4b4b50 38%, #2a2a2d 62%, #5d5d62 88%, #9a9aa0 100%);
+  box-shadow:
+    0 60px 90px -40px #000,
+    0 25px 40px -25px #000c,
+    inset 0 0 0 1px #ffffff30,
+    inset 0 0 0 2px #00000080;
+}
+.phone-btn {
+  position: absolute;
+  width: 1.6%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #2c2c30, #7a7a80 50%, #2c2c30);
+}

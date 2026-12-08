@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { FiArrowUpRight, FiGlobe } from "react-icons/fi";
 import { FaApple, FaGooglePlay } from "react-icons/fa";
 import { useLang } from "../lib/i18n";
 import { Tilt } from "./motion";
-import { Browser, Phone, screensOf } from "./Mocks";
+import { AppScreen, Browser, Phone, PhoneFrame, screensOf } from "./Mocks";
 
 /* Company logo on a white tile */
 export function CompanyBadge({ company, className = "h-14 w-14", full = false }) {
@@ -228,26 +228,57 @@ export function Showcase({ project, compact = false }) {
           </div>
         </motion.div>
       ) : (
-        <motion.div className={`relative aspect-[720/1528] ${compact ? "h-[58%]" : "h-[66%]"}`} style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}>
-          <div className={`orbit-spin absolute inset-0 ${compact ? "[--r:140px] sm:[--r:170px] md:[--r:200px]" : "[--r:175px] sm:[--r:220px] md:[--r:265px]"}`} style={{ transformStyle: "preserve-3d" }}>
-            {screens.slice(0, 4).map((s, i, arr) => (
-              <div
-                key={i}
-                className="absolute inset-0"
-                style={{ transform: `rotateY(${(360 / arr.length) * i}deg) translateZ(var(--r))`, transformStyle: "preserve-3d" }}
-              >
-                <Phone screen={s} className="h-full w-full [backface-visibility:hidden]" />
-                <div
-                  className="absolute inset-0 grid place-items-center rounded-[2.4rem] [backface-visibility:hidden]"
-                  style={{ transform: "rotateY(180deg)", background: `linear-gradient(150deg, #2a1a1e, #120a0c 60%, ${project.color}66)` }}
-                >
-                  <img src="/logo-646.png" alt="" className="h-16 w-16 rounded-full bg-white p-0.5 opacity-80" />
-                </div>
-              </div>
-            ))}
-          </div>
+        <motion.div className="relative flex h-full w-full items-center justify-center" style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}>
+          <PhoneTrio screens={screens} compact={compact} />
         </motion.div>
       )}
     </div>
+  );
+}
+
+/* Three phones fanned out; the front one flips through the screens */
+function PhoneTrio({ screens, compact }) {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce || screens.length < 2) return;
+    const id = setInterval(() => setI((v) => (v + 1) % screens.length), 3200);
+    return () => clearInterval(id);
+  }, [screens.length, reduce]);
+  const at = (k) => screens[(i + k) % screens.length];
+  const isImg = typeof at(0) === "string" && /[./]/.test(at(0));
+  const side = compact ? "h-[64%]" : "h-[68%]";
+  const float = (d) => (reduce ? {} : { animate: { y: [0, -12, 0] }, transition: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: d } });
+  return (
+    <>
+      <motion.div {...float(0.8)} className={`absolute left-1/2 ${side}`} style={{ x: "-152%", z: -140, rotateY: 22, opacity: 0.8 }}>
+        <Phone screen={at(1)} className="h-full" />
+      </motion.div>
+      <motion.div {...float(1.6)} className={`absolute left-1/2 ${side}`} style={{ x: "52%", z: -140, rotateY: -22, opacity: 0.8 }}>
+        <Phone screen={at(2)} className="h-full" />
+      </motion.div>
+      <motion.div {...float(0)} className={`relative z-10 ${compact ? "h-[78%]" : "h-[84%]"}`} style={{ z: 60 }}>
+        <PhoneFrame className="h-full">
+          {isImg ? (
+            <AnimatePresence initial={false}>
+              <motion.img
+                key={at(0)}
+                src={at(0)}
+                alt=""
+                draggable="false"
+                initial={{ opacity: 0, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.7 }}
+                className="absolute inset-0 h-full w-full object-cover object-top"
+              />
+            </AnimatePresence>
+          ) : (
+            <AppScreen name={at(0)} />
+          )}
+        </PhoneFrame>
+        <div className="pointer-events-none absolute -bottom-[6%] left-1/2 h-[5%] w-[80%] -translate-x-1/2 rounded-[50%] bg-black/70 blur-md" />
+      </motion.div>
+    </>
   );
 }
