@@ -212,8 +212,8 @@ export function Showcase({ project, compact = false }) {
       }}
     >
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-        style={{ background: `radial-gradient(closest-side, ${project.color}88, transparent)` }}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ background: `radial-gradient(closest-side, ${project.color}66, transparent 70%)` }}
       />
       {project.mock === "web" ? (
         <motion.div className="relative w-[86%] max-w-[900px]" style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}>

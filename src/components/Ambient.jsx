@@ -12,7 +12,7 @@ import {
 import { useLang } from "../lib/i18n";
 
 /* ── Fixed background for the whole site ────────────────────────
-   Soft maroon glows, slow rays, drifting outline shapes and rising
+   Soft maroon glows, drifting outline shapes and rising
    particles. Everything shifts gently with scroll, and a light
    follows the mouse. Sits behind all content (-z-10). */
 const shapes = [
@@ -50,7 +50,7 @@ function FloatingShape({ k, x, y, s, speed, spin, scrollY }) {
   const ty = useTransform(scrollY, (v) => v * speed * 0.35);
   const rotate = useTransform(scrollY, (v) => (v / 3000) * spin);
   return (
-    <motion.div className="absolute" style={{ left: x, top: y, y: ty, rotate }}>
+    <motion.div className="absolute hidden will-change-transform md:block" style={{ left: x, top: y, y: ty, rotate }}>
       <div className="ambient-bob" style={{ animationDelay: `${-s / 10}s` }}>
         <Shape k={k} s={s} />
       </div>
@@ -58,8 +58,8 @@ function FloatingShape({ k, x, y, s, speed, spin, scrollY }) {
   );
 }
 
-const particles = Array.from({ length: 26 }, (_, i) => ({
-  left: `${(i * 37) % 100}%`,
+const particles = Array.from({ length: 14 }, (_, i) => ({
+  left: `${(i * 41) % 100}%`,
   size: 2 + (i % 3),
   dur: 14 + ((i * 7) % 16),
   delay: -((i * 3.3) % 24),
@@ -71,7 +71,6 @@ export function Ambient() {
   const { scrollY, scrollYProgress } = useScroll();
   const glowA = useTransform(scrollYProgress, [0, 1], ["0vh", "-55vh"]);
   const glowB = useTransform(scrollYProgress, [0, 1], ["0vh", "45vh"]);
-  const rays = useTransform(scrollYProgress, [0, 1], [0, 140]);
   const dust = useTransform(scrollY, (v) => -v * 0.08);
 
   // light that follows the mouse
@@ -93,24 +92,18 @@ export function Ambient() {
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <motion.div
         style={{ y: glowA }}
-        className="ambient-blob absolute -start-[15%] top-[-10%] h-[70vmax] w-[70vmax] rounded-full bg-[radial-gradient(closest-side,#8a153866,transparent)]"
+        className="ambient-blob absolute will-change-transform -start-[15%] top-[-10%] h-[70vmax] w-[70vmax] rounded-full bg-[radial-gradient(closest-side,#8a153866,transparent)]"
       />
       <motion.div
         style={{ y: glowB }}
-        className="ambient-blob-2 absolute -end-[20%] top-[35%] h-[60vmax] w-[60vmax] rounded-full bg-[radial-gradient(closest-side,#e0405a2e,transparent)]"
+        className="ambient-blob-2 absolute will-change-transform -end-[20%] top-[35%] h-[60vmax] w-[60vmax] rounded-full bg-[radial-gradient(closest-side,#e0405a2e,transparent)]"
       />
-      <div className="absolute left-1/2 top-1/2 h-[160vmax] w-[160vmax] -translate-x-1/2 -translate-y-1/2">
-        <motion.div
-          style={{ rotate: rays }}
-          className="ambient-rays h-full w-full rounded-full opacity-[0.06] [background:repeating-conic-gradient(from_0deg,#e0405a_0deg_2deg,transparent_2deg_18deg)] [mask-image:radial-gradient(closest-side,#000,transparent)]"
-        />
-      </div>
       {!reduce && (
         <>
           {shapes.map((sh, i) => (
             <FloatingShape key={i} {...sh} scrollY={scrollY} />
           ))}
-          <motion.div style={{ y: dust }} className="absolute inset-x-0 top-0 h-[200vh]">
+          <motion.div style={{ y: dust }} className="absolute inset-x-0 top-0 hidden h-[200vh] md:block">
             {particles.map((p, i) => (
               <span
                 key={i}
@@ -155,9 +148,8 @@ export function ScrollProgress() {
 function Word({ children, progress, range, hot }) {
   const opacity = useTransform(progress, range, [0.12, 1]);
   const y = useTransform(progress, range, [10, 0]);
-  const blur = useTransform(progress, range, ["blur(4px)", "blur(0px)"]);
   return (
-    <motion.span style={{ opacity, y, filter: blur }} className={`me-[0.28em] inline-block ${hot ? "text-brand-grad-light" : ""}`}>
+    <motion.span style={{ opacity, y }} className={`me-[0.28em] inline-block ${hot ? "text-brand-grad-light" : ""}`}>
       {children}
     </motion.span>
   );

@@ -6,6 +6,7 @@ import { useLang } from "../lib/i18n";
 import { company, nav, whatsappLink } from "../data/company";
 import { Logo } from "./Brand";
 import { Reveal, SplitTitle } from "./motion";
+import { scrollToTarget } from "../lib/smooth";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -25,7 +26,7 @@ export function Header() {
   );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#0d0709]/75 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#0d0709]/90">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-8">
         <Link to={to("/")} onClick={close} className="-my-3 shrink-0 py-3" aria-label="646 — home">
           <Logo />
@@ -155,10 +156,13 @@ export function ScrollManager() {
   useEffect(() => {
     if (hash) {
       const id = decodeURIComponent(hash.slice(1));
-      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 80);
+      const t = setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) scrollToTarget(el);
+      }, 80);
       return () => clearTimeout(t);
     }
-    window.scrollTo(0, 0);
+    scrollToTarget(0, { immediate: true });
   }, [pathname, hash]);
   return null;
 }

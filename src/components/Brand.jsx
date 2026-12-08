@@ -129,7 +129,7 @@ export function Emblem({ className = "" }) {
       }}
       aria-hidden="true"
     >
-      <div className="pointer-events-none absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,#e0405a55,transparent)] blur-2xl" />
+      <div className="pointer-events-none absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,#e0405a55,transparent)]" />
       <div className="pointer-events-none absolute inset-[2%] opacity-60">
         <Rings className="h-full w-full" />
       </div>

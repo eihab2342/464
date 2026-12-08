@@ -190,7 +190,7 @@ function About() {
           >
             <Link
               to={to(`/work/${c.slug}`)}
-              className="group flex items-center gap-5 rounded-[28px] border border-black/10 bg-white/70 p-5 backdrop-blur transition-all duration-500 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_30px_60px_-30px_#68031366]"
+              className="group flex items-center gap-5 rounded-[28px] border border-black/10 bg-white/90 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_30px_60px_-30px_#68031366]"
             >
               <span className="flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-2 shadow-[0_8px_24px_-12px_#0003]">
                 <img src={c.logo} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
@@ -243,7 +243,7 @@ function ExpertiseCard({ item, index, progress, total }) {
   return (
     <motion.article
       style={{ y: lift }}
-      className="group relative flex h-[min(56vh,440px)] w-[min(78vw,380px)] shrink-0 flex-col overflow-hidden rounded-[32px] border border-white/10 bg-ink-2/80 p-7 backdrop-blur transition-colors hover:border-accent/40 md:p-9"
+      className="group relative flex h-[min(56vh,440px)] w-[min(78vw,380px)] shrink-0 flex-col overflow-hidden rounded-[32px] border border-white/10 bg-ink-2/95 p-7 transition-colors hover:border-accent/40 md:p-9"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_300px_at_100%_0%,#e0405a26,transparent_70%)]" />
       <motion.div style={{ rotate: spin }} className="pointer-events-none absolute -bottom-16 -end-16 text-white/[0.05]">
@@ -389,7 +389,7 @@ function Values() {
               style={{ transformPerspective: 1000, transformOrigin: "top" }}
             >
               <Tilt max={10} className="h-full rounded-[28px]">
-                <article className="group relative h-full overflow-hidden rounded-[28px] border border-white/10 bg-ink-2/80 p-8 backdrop-blur transition-colors hover:border-accent/40">
+                <article className="group relative h-full overflow-hidden rounded-[28px] border border-white/10 bg-ink-2/95 p-8 transition-colors hover:border-accent/40">
                   <div className="pointer-events-none absolute -end-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(closest-side,#e0405a33,transparent)] transition-transform duration-700 group-hover:scale-[2]" />
                   <span className="display text-extrude-dark text-3xl text-white/90" dir="ltr">
                     {String(i + 1).padStart(2, "0")}
