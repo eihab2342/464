@@ -17,12 +17,12 @@ export default function Work() {
     <main className="pt-28 md:pt-36">
       <section className="mx-auto max-w-7xl px-4 sm:px-8">
         <Reveal>
-          <p className="eyebrow">{ar ? "منتجات صنعناها ونشغّلها" : "Products we build and run"}</p>
+          <p className="eyebrow">{ar ? "أعمال نملكها وندير تشغيلها" : "Businesses we own and run"}</p>
           <SplitTitle key={lang} as="h1" onMount lines={ar ? ["أعمالنا"] : ["Our", "work"]} letterClass="text-chrome-light" className="mt-6 text-[clamp(2rem,4.6vw,3.75rem)]" />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
             {ar
-              ? "منصات رقمية صمّمناها وطوّرناها، ونشغّلها ونطوّرها كل يوم — لكلٍّ منها هويتها وجمهورها، ويجمعها معيار واحد في الجودة."
-              : "Digital platforms we designed and built, and keep running and improving every day — each with its own identity and audience, sharing one standard of quality."}
+              ? "عرض وطلب قطر وسيل ماكس من أعمال 646 للحلول البرمجية. لكلٍّ منهما هويته وفريقه وجمهوره، وتقف 646 خلفهما بالإدارة والتقنية والتشغيل."
+              : "Ard w Talab Qatar and SaleMax are businesses of 646 For Software Solutions. Each has its own identity, team and audience — and 646 stands behind both with management, technology and operations."}
           </p>
         </Reveal>
 

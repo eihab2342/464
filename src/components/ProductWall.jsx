@@ -105,15 +105,15 @@ export function ProductWall({ only, eyebrow, title, text }) {
         {/* title */}
         <motion.div style={{ y: titleY, opacity: titleO }} className="pointer-events-none absolute inset-0 flex items-center justify-center px-6">
           <div className="max-w-2xl text-center">
-            <p className="eyebrow justify-center">{eyebrow ?? pick("Live, not mock-ups", "شغّال فعلًا، مش تصميمات")}</p>
+            <p className="eyebrow justify-center">{eyebrow ?? pick("Live on the web today", "قائمة وتعمل اليوم")}</p>
             <h2 className="mt-4 text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.15] text-white">
-              {title ?? pick("Inside our products", "من داخل منتجاتنا")}
+              {title ?? pick("Inside our businesses", "من داخل أعمالنا")}
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base font-light text-mist md:text-lg">
               {text ??
                 pick(
-                  "Real screens from the websites and apps we built and run — every page here is live.",
-                  "شاشات حقيقية من المواقع والتطبيقات اللي صمّمناها وبنشغّلها — كل صفحة هنا شغّالة على الإنترنت.",
+                  "Real screens from Ard w Talab Qatar and SaleMax — websites and apps people use today.",
+                  "شاشات حقيقية من عرض وطلب قطر وسيل ماكس — مواقع وتطبيقات يستخدمها الناس اليوم.",
                 )}
             </p>
             <div className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-3">

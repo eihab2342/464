@@ -69,7 +69,7 @@ function Chapter({ company, index, total, progress }) {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to={to(`/work/${company.slug}`)} className="btn-glow">
-                {ar ? "اكتشف المشروع" : "Explore the project"} <FiArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+                {ar ? "تعرّف عليه" : "Learn more"} <FiArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
               </Link>
               {company.url && (
                 <a href={company.url} target="_blank" rel="noopener noreferrer" className="btn-ghost">

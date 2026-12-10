@@ -23,167 +23,168 @@ export const whatsappLink = (text) =>
 export const nav = [
   { label: { en: "About", ar: "من نحن" }, to: "/#about" },
   { label: { en: "Our work", ar: "أعمالنا" }, to: "/work" },
-  { label: { en: "Expertise", ar: "خبراتنا" }, to: "/#expertise" },
-  { label: { en: "How we work", ar: "كيف نعمل" }, to: "/#process" },
+  { label: { en: "What we do", ar: "ما نقدّمه" }, to: "/#expertise" },
+  { label: { en: "How we build", ar: "كيف نبني" }, to: "/#process" },
   { label: { en: "Contact", ar: "تواصل معنا" }, to: "/contact" },
 ];
 
 export const hero = {
-  eyebrow: { en: "646 For Software Solutions · Doha", ar: "646 للحلول البرمجية · الدوحة" },
+  eyebrow: { en: "646 For Software Solutions · Doha, Qatar", ar: "646 للحلول البرمجية · الدوحة، قطر" },
   title: {
-    en: ["We craft", "digital products", "people use daily"],
-    ar: ["نصنع منتجات", "رقمية يستخدمها", "الناس كل يوم"],
+    en: ["We build", "digital businesses", "and run them"],
+    ar: ["نبني أعمالًا", "رقمية ناجحة", "ونديرها بأنفسنا"],
   },
   text: {
-    en: "We design, build and run digital platforms from Qatar — from Ard w Talab Qatar, the classifieds marketplace, to SaleMax, the home of websites and mobile apps.",
-    ar: "نصمّم ونطوّر ونشغّل منصات رقمية من قطر — من عرض وطلب قطر، تطبيق البيع والشراء، إلى سيل ماكس لصناعة المواقع وتطبيقات الموبايل.",
+    en: "646 For Software Solutions is a Qatari company that builds, owns and runs digital businesses. Our work today: Ard w Talab Qatar, the app for buying and selling anything in Qatar, and SaleMax, for websites and mobile apps.",
+    ar: "646 للحلول البرمجية شركة قطرية تؤسس الأعمال الرقمية وتملكها وتديرها. ومن أعمالنا اليوم: عرض وطلب قطر، تطبيق البيع والشراء في قطر، وسيل ماكس لتطوير المواقع وتطبيقات الموبايل.",
   },
-  primary: { en: "See our work", ar: "شاهد أعمالنا" },
+  primary: { en: "Explore our work", ar: "تعرّف على أعمالنا" },
   secondary: { en: "Who we are", ar: "من نحن" },
 };
 
 export const stats = [
-  { value: 2, label: { en: "Live digital products", ar: "منتجات رقمية قائمة" } },
+  { value: 2, label: { en: "Live digital businesses", ar: "أعمال رقمية قائمة" } },
   { value: 3, label: { en: "Platforms: Web, Android & iOS", ar: "منصات: الويب وأندرويد وآيفون" } },
   { value: 24, suffix: "/7", label: { en: "Operations & support", ar: "تشغيل ومتابعة" } },
-  { value: 100, suffix: "%", label: { en: "Built & run in-house", ar: "تطوير وتشغيل داخلي" } },
+  { value: 100, suffix: "%", label: { en: "Owned & run by 646", ar: "ملكية وإدارة 646" } },
 ];
 
 export const ticker = [
   { en: "646", ar: "646" },
   { en: "Ard w Talab Qatar", ar: "عرض وطلب قطر" },
   { en: "SaleMax", ar: "سيل ماكس" },
-  { en: "Mobile apps", ar: "تطبيقات موبايل" },
-  { en: "Web platforms", ar: "منصات ويب" },
-  { en: "Marketplaces", ar: "أسواق إلكترونية" },
-  { en: "UI / UX", ar: "تجربة المستخدم" },
+  { en: "Buy & sell app", ar: "تطبيق بيع وشراء" },
+  { en: "Websites & apps", ar: "مواقع وتطبيقات" },
+  { en: "Management & operations", ar: "إدارة وتشغيل" },
+  { en: "Digital ventures", ar: "استثمار رقمي" },
   { en: "Made in Qatar", ar: "من قطر" },
 ];
 
 export const ticker2 = [
-  { en: "Design", ar: "تصميم" },
-  { en: "Engineering", ar: "هندسة" },
-  { en: "Launch", ar: "إطلاق" },
+  { en: "Vision", ar: "رؤية" },
+  { en: "Management", ar: "إدارة" },
+  { en: "Technology", ar: "تقنية" },
+  { en: "Operations", ar: "تشغيل" },
   { en: "Growth", ar: "نمو" },
-  { en: "Support", ar: "دعم" },
-  { en: "Arabic first", ar: "العربية أولًا" },
+  { en: "Partnership", ar: "شراكة" },
 ];
 
 // read word-by-word as the visitor scrolls
 export const manifesto = {
-  en: "A great digital product does not end at launch. We design it with care, build it with precision, and stay with it as it grows — because its success is ours.",
-  ar: "المنتج الرقمي الناجح لا ينتهي عند الإطلاق. نصمّمه بعناية، ونبنيه بإتقان، ونبقى معه وهو يكبر — لأن نجاحه هو نجاحنا.",
+  en: "We don't just launch digital businesses. We run them, improve them and grow them every day — because their success is ours.",
+  ar: "لا نكتفي بإطلاق الأعمال الرقمية، بل نديرها ونطوّرها وننمّيها يومًا بعد يوم — لأن نجاحها هو نجاحنا.",
 };
 
 export const about = {
   eyebrow: { en: "Who we are", ar: "من نحن" },
-  title: { en: ["A clear idea.", "Crafted well."], ar: ["فكرة واضحة.", "وتنفيذ متقن."] },
+  title: { en: ["A clear vision.", "Ventures that grow."], ar: ["رؤية واضحة.", "وأعمال تكبر."] },
   text: {
-    en: "646 For Software Solutions is a Qatari software house. We turn real needs into digital products, and we run them ourselves — so every decision is made by people who live with the result every day.",
-    ar: "646 للحلول البرمجية بيت برمجيات قطري. نحوّل الاحتياجات الحقيقية إلى منتجات رقمية، ونشغّلها بأنفسنا — فكل قرار يتخذه فريق يعيش النتيجة كل يوم.",
+    en: "646 For Software Solutions is a Qatari company based in Doha that builds, owns and runs digital businesses. We give each one what it needs to succeed — management, technology, design, marketing and operations — while it keeps its own identity, team and audience.",
+    ar: "646 للحلول البرمجية شركة قطرية مقرها الدوحة، تؤسس الأعمال الرقمية وتملكها وتديرها. نوفّر لكل عمل ما يحتاجه لينجح — الإدارة والتقنية والتصميم والتسويق والتشغيل — ويحتفظ كل عمل بهويته وفريقه وجمهوره.",
   },
   vision: {
     title: { en: "Our vision", ar: "رؤيتنا" },
     text: {
-      en: "Digital products that people and businesses in the region rely on every day.",
-      ar: "منتجات رقمية يعتمد عليها الناس والأعمال في المنطقة كل يوم.",
+      en: "To build, from Qatar, digital businesses that people and companies in the region rely on every day.",
+      ar: "أن نبني من قطر أعمالًا رقمية يعتمد عليها الناس والشركات في المنطقة كل يوم.",
     },
   },
   mission: {
     title: { en: "Our mission", ar: "رسالتنا" },
     text: {
-      en: "Build around real needs, with the technology, design and care that let a product grow steadily.",
-      ar: "أن نبني حول احتياجات حقيقية، بالتقنية والتصميم والعناية التي تجعل المنتج ينمو بثبات.",
+      en: "To start businesses around real needs, and back them with the expertise, technology and management that let them grow steadily.",
+      ar: "أن نؤسس أعمالًا حول احتياجات حقيقية، وندعمها بالخبرة والتقنية والإدارة حتى تنمو بثبات.",
     },
   },
 };
 
-// shown in a horizontal, scroll-driven strip
+// what 646 gives each of its businesses — horizontal, scroll-driven strip
 export const expertise = [
   {
-    key: "mobile",
-    title: { en: "Mobile apps", ar: "تطبيقات الموبايل" },
+    key: "strategy",
+    title: { en: "Management & strategy", ar: "الإدارة والاستراتيجية" },
     text: {
-      en: "Native-feeling Android and iOS apps, designed for Arabic users from the first screen.",
-      ar: "تطبيقات أندرويد وآيفون بإحساس أصلي، مصممة للمستخدم العربي من أول شاشة.",
+      en: "We set each business's plan and goals, follow its performance and make the big decisions with it.",
+      ar: "نضع لكل عمل خطته وأهدافه، ونتابع أداءه، ونتخذ معه القرارات المهمة.",
     },
   },
   {
-    key: "web",
-    title: { en: "Web platforms", ar: "منصات الويب" },
+    key: "tech",
+    title: { en: "Technology", ar: "التقنية والتطوير" },
     text: {
-      en: "Fast websites, stores and dashboards that present the business clearly and scale with it.",
-      ar: "مواقع ومتاجر ولوحات تحكم سريعة، تعرض النشاط بوضوح وتكبر معه.",
-    },
-  },
-  {
-    key: "market",
-    title: { en: "Marketplaces", ar: "الأسواق الإلكترونية" },
-    text: {
-      en: "Classifieds, offers and requests, chat and payments — the engine of a living marketplace.",
-      ar: "إعلانات بيع وشراء وعروض وطلبات ومحادثات ومدفوعات — محرك سوق حيّ.",
+      en: "One tech team builds and improves the websites and apps of all our businesses, on web, Android and iOS.",
+      ar: "فريق تقني واحد يبني ويطوّر مواقع وتطبيقات كل أعمالنا على الويب وأندرويد وآيفون.",
     },
   },
   {
     key: "design",
-    title: { en: "Design & identity", ar: "التصميم والهوية" },
+    title: { en: "Brand & design", ar: "الهوية والتصميم" },
     text: {
-      en: "Interfaces and brands with character, built on a consistent design system.",
-      ar: "واجهات وهويات لها شخصية، مبنية على نظام تصميم متّسق.",
+      en: "Its own identity for every business, and an experience designed for Arabic-speaking users.",
+      ar: "هوية مستقلة لكل عمل، وتجربة استخدام مصمّمة للمستخدم العربي.",
     },
   },
   {
     key: "growth",
-    title: { en: "Growth & marketing", ar: "النمو والتسويق" },
+    title: { en: "Marketing & growth", ar: "التسويق والنمو" },
     text: {
-      en: "Campaigns, ad packages and banners that bring users, sellers and advertisers.",
-      ar: "حملات وباقات إعلانية وبانرات تجلب المستخدمين والبائعين والمعلنين.",
+      en: "Campaigns, partnerships and content that bring users and customers, and build each brand's presence.",
+      ar: "حملات وشراكات ومحتوى تجلب المستخدمين والعملاء، وتبني حضور كل علامة في السوق.",
     },
   },
   {
     key: "ops",
     title: { en: "Operations & support", ar: "التشغيل والدعم" },
     text: {
-      en: "Hosting, monitoring and a team that keeps every platform running, around the clock.",
-      ar: "استضافة ومراقبة وفريق يُبقي كل منصة تعمل على مدار الساعة.",
+      en: "Hosting, monitoring and customer care that keep every platform running around the clock.",
+      ar: "استضافة ومراقبة وخدمة عملاء تُبقي كل منصة تعمل على مدار الساعة.",
+    },
+  },
+  {
+    key: "ventures",
+    title: { en: "New ventures", ar: "فرص جديدة" },
+    text: {
+      en: "We study new ideas and opportunities in the market, and turn the right ones into real businesses.",
+      ar: "ندرس الأفكار والفرص الجديدة في السوق، ونحوّل الأنسب منها إلى أعمال قائمة.",
     },
   },
 ];
 
+// how 646 takes a business from idea to a standing company
 export const process = [
   {
-    title: { en: "Discover", ar: "الاكتشاف" },
+    title: { en: "Opportunity", ar: "الفرصة" },
     text: {
-      en: "We start from the real need: who uses it, what they expect, and what success looks like.",
-      ar: "نبدأ من الحاجة الحقيقية: من سيستخدمه، وماذا يتوقع، وكيف يبدو النجاح.",
+      en: "We start from a real need in the market, and study whether it is worth building before taking any step.",
+      ar: "نبدأ من حاجة حقيقية في السوق، وندرس جدواها قبل أي خطوة.",
     },
   },
   {
-    title: { en: "Design", ar: "التصميم" },
+    title: { en: "Foundation", ar: "التأسيس" },
     text: {
-      en: "Flows, screens and identity — tested early, refined until they feel effortless.",
-      ar: "رحلات وشاشات وهوية — نختبرها مبكرًا ونصقلها حتى تصبح سهلة بلا مجهود.",
+      en: "We set the plan, the identity and the team, and define what makes the business stand out.",
+      ar: "نضع الخطة والهوية والفريق، ونحدد ما يميّز العمل عن غيره.",
     },
   },
   {
-    title: { en: "Build", ar: "التطوير" },
+    title: { en: "Build", ar: "البناء" },
     text: {
-      en: "Clean, secure engineering across web, Android and iOS, shipped in short cycles.",
-      ar: "هندسة نظيفة وآمنة على الويب وأندرويد وآيفون، تُسلَّم على مراحل قصيرة.",
+      en: "We build the platform on web, Android and iOS, to a quality that can carry its growth.",
+      ar: "نطوّر المنصة على الويب وأندرويد وآيفون، بجودة تتحمّل النمو.",
     },
   },
   {
     title: { en: "Launch", ar: "الإطلاق" },
     text: {
-      en: "Store listings, hosting, analytics and a launch plan — ready from day one.",
-      ar: "نشر على المتاجر واستضافة وتحليلات وخطة إطلاق — جاهزين من اليوم الأول.",
+      en: "We take the business to market with marketing and support ready from day one.",
+      ar: "نطلق العمل في السوق بخطة تسويق ودعم جاهزة من اليوم الأول.",
     },
   },
   {
-    title: { en: "Grow", ar: "النمو" },
+    title: { en: "Growth", ar: "النمو" },
     text: {
-      en: "We keep improving with real data, new features and steady support.",
-      ar: "نواصل التحسين بالبيانات الحقيقية والمزايا الجديدة والدعم المستمر.",
+      en: "We follow the numbers, improve and expand until the business has firmly found its place.",
+      ar: "نتابع الأداء بالأرقام، ونطوّر ونوسّع حتى يثبت العمل مكانه.",
     },
   },
 ];
@@ -191,11 +192,11 @@ export const process = [
 export const values = [
   {
     title: { en: "Ownership", ar: "الملكية" },
-    text: { en: "We own and run what we build, long after launch.", ar: "نملك ما نبنيه وندير تشغيله بعد الإطلاق بوقت طويل." },
+    text: { en: "We own our businesses and run them ourselves, so we answer for the results.", ar: "نملك أعمالنا وندير تشغيلها بأنفسنا، فنتحمّل نتائجها." },
   },
   {
     title: { en: "Quality", ar: "الجودة" },
-    text: { en: "Products people enjoy using, every single day.", ar: "منتجات يستمتع الناس باستخدامها كل يوم." },
+    text: { en: "One standard of quality for everything we launch.", ar: "معيار واحد للجودة في كل ما نطلقه." },
   },
   {
     title: { en: "Arabic first", ar: "العربية أولًا" },
@@ -203,15 +204,15 @@ export const values = [
   },
   {
     title: { en: "Transparency", ar: "الشفافية" },
-    text: { en: "Clear with our customers, partners and team.", ar: "وضوح مع عملائنا وشركائنا وفريقنا." },
+    text: { en: "Clear with our partners, customers and team.", ar: "وضوح مع شركائنا وعملائنا وفريقنا." },
   },
   {
     title: { en: "Steady growth", ar: "النمو المستدام" },
-    text: { en: "Products that grow for years, not months.", ar: "منتجات تنمو لسنوات لا لأشهر." },
+    text: { en: "Businesses built to grow for years, not months.", ar: "نبني أعمالًا تنمو لسنوات، لا لأشهر." },
   },
   {
     title: { en: "Partnership", ar: "الشراكة" },
-    text: { en: "We grow together with the people who trust us.", ar: "ننمو مع من يثقون بنا." },
+    text: { en: "We welcome partners and investors who share our vision.", ar: "نرحّب بالشركاء والمستثمرين الذين يشاركوننا الرؤية." },
   },
 ];
 

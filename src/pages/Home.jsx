@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
-import { FiArrowRight, FiEye, FiTarget, FiSmartphone, FiMonitor, FiShoppingBag, FiPenTool, FiTrendingUp, FiServer } from "react-icons/fi";
+import { FiArrowRight, FiEye, FiTarget, FiCompass, FiCode, FiLayers, FiPenTool, FiTrendingUp, FiServer } from "react-icons/fi";
 import { useLang } from "../lib/i18n";
 import { hero, stats, ticker, ticker2, manifesto, about, expertise, process, values } from "../data/company";
 import { companies } from "../data/companies";
@@ -124,7 +124,7 @@ function Tickers() {
 function Manifesto() {
   const { t, ar } = useLang();
   const text = t(manifesto)
-    .replace(ar ? "نجاحه" : "success", ar ? "*نجاحه*" : "*success*")
+    .replace(ar ? "نجاحها" : "success", ar ? "*نجاحها*" : "*success*")
     .replace(ar ? "نجاحنا." : "ours.", ar ? "*نجاحنا.*" : "*ours.*");
   return (
     <section id="manifesto" className="relative mx-auto max-w-5xl scroll-mt-24 px-4 py-28 sm:px-8 md:py-40">
@@ -219,7 +219,7 @@ function Work() {
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-14 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <p className="eyebrow">{ar ? "منتجات صنعناها ونشغّلها" : "Products we build and run"}</p>
+            <p className="eyebrow">{ar ? "أعمال نملكها وندير تشغيلها" : "Businesses we own and run"}</p>
             <SplitTitle lines={ar ? "أعمالنا" : ["Our", "work"]} letterClass="text-chrome" className={H2} />
           </div>
           <Link to={to("/work")} className="btn-ghost w-fit">
@@ -233,7 +233,7 @@ function Work() {
 }
 
 /* ── Expertise: horizontal strip pinned while you scroll ─────── */
-const expertiseIcons = { mobile: FiSmartphone, web: FiMonitor, market: FiShoppingBag, design: FiPenTool, growth: FiTrendingUp, ops: FiServer };
+const expertiseIcons = { strategy: FiCompass, tech: FiCode, design: FiPenTool, growth: FiTrendingUp, ops: FiServer, ventures: FiLayers };
 
 function ExpertiseCard({ item, index, progress, total }) {
   const { t } = useLang();
@@ -290,8 +290,8 @@ function Expertise() {
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-16">
         <div className="mx-auto mb-8 flex w-full max-w-7xl items-end justify-between gap-6 px-4 sm:px-8 md:mb-12">
           <div>
-            <p className="eyebrow">{ar ? "ما نتقنه" : "What we do best"}</p>
-            <SplitTitle lines={ar ? "خبراتنا" : "Expertise"} letterClass="text-chrome" className={H2} />
+            <p className="eyebrow">{ar ? "دور 646" : "The role of 646"}</p>
+            <SplitTitle lines={ar ? "ما نقدّمه لأعمالنا" : ["What we give", "our businesses"]} letterClass="text-chrome" className={H2} />
           </div>
           <p className="display text-2xl md:text-4xl" dir="ltr">
             <span className="text-accent">{String(active + 1).padStart(2, "0")}</span>
@@ -352,10 +352,10 @@ function Process() {
   return (
     <div id="process" className="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-8 md:py-32">
       <Reveal className="text-center">
-        <p className="eyebrow !text-black/50">{ar ? "من الفكرة إلى النمو" : "From idea to growth"}</p>
-        <SplitTitle lines={ar ? "كيف نعمل" : ["How", "we work"]} letterClass="text-brand-grad" className={H2} />
+        <p className="eyebrow !text-black/50">{ar ? "من الفكرة إلى عمل قائم" : "From idea to a standing business"}</p>
+        <SplitTitle lines={ar ? "كيف نبني أعمالنا" : ["How we build", "a business"]} letterClass="text-brand-grad" className={H2} />
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-black/60">
-          {ar ? "خمس مراحل واضحة، نرافق فيها كل منتج من أول سؤال حتى يكبر." : "Five clear stages — we stay with every product from the first question until it grows."}
+          {ar ? "خمس مراحل نمرّ بها مع كل عمل جديد، من الفكرة حتى يكبر ويثبت مكانه." : "Five stages we go through with every new business, from the idea until it grows and holds its place."}
         </p>
       </Reveal>
       <div ref={ref} className="relative mt-16">

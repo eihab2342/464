@@ -83,8 +83,8 @@ export function Footer({ cta = true }) {
     [{ en: "Our work", ar: "أعمالنا" }, "/work"],
     [{ en: "Ard w Talab Qatar", ar: "عرض وطلب قطر" }, "/work/ard-w-talab-qatar"],
     [{ en: "SaleMax", ar: "سيل ماكس" }, "/work/salemax"],
-    [{ en: "Expertise", ar: "خبراتنا" }, "/#expertise"],
-    [{ en: "How we work", ar: "كيف نعمل" }, "/#process"],
+    [{ en: "What we do", ar: "ما نقدّمه" }, "/#expertise"],
+    [{ en: "How we build", ar: "كيف نبني" }, "/#process"],
     [{ en: "Contact", ar: "تواصل معنا" }, "/contact"],
   ];
 

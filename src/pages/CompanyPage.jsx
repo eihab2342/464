@@ -64,7 +64,7 @@ export default function CompanyPage() {
     [pick("Sector", "القطاع"), t(c.sector)],
     [pick("Market", "السوق"), t(c.market)],
     [pick("Platforms", "المنصات"), t(c.platforms)],
-    [pick("Status", "الحالة"), pick("Live", "قائم ويعمل")],
+    [pick("Run by", "الإدارة"), pick("646 For Software Solutions", "646 للحلول البرمجية")],
   ];
 
   return (
@@ -126,7 +126,7 @@ export default function CompanyPage() {
 
       <ProductWall
         only={c}
-        eyebrow={pick("Product tour", "جولة في المنتج")}
+        eyebrow={pick("A closer look", "نظرة من الداخل")}
         title={t(c.name)}
         text={t(c.tagline)}
       />
@@ -182,7 +182,7 @@ export default function CompanyPage() {
               <div className="flex items-center gap-4">
                 <CompanyBadge company={next} className="h-12 w-12" />
                 <div>
-                  <p className="eyebrow">{pick("Next project", "المشروع التالي")}</p>
+                  <p className="eyebrow">{pick("Next", "العمل التالي")}</p>
                   <p className="mt-1 text-lg font-semibold uppercase md:text-2xl">{t(next.name)}</p>
                 </div>
               </div>
