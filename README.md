@@ -14,7 +14,7 @@ npm run build    # production build → dist/
 Everything shown comes from `public/data/site.json`, loaded at runtime: the company, the hero and the list of projects.
 To use a dashboard instead, set `VITE_SITE_API` at build time to an endpoint that returns the same shape (and allows CORS). If it fails, the local file is used.
 
-Every text is `{ "ar": "…", "en": "…" }`. Each item in `projects` has:
+Every text is `{ "ar": "…", "en": "…" }`. Links, `web.live` and `screens` can be split the same way, so the preview follows the page language. Each item in `projects` has:
 
 | Field | Meaning |
 |---|---|

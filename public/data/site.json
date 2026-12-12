@@ -85,22 +85,39 @@
         "website": "https://talab-qatar.vercel.app/"
       },
       "web": {
-        "live": true,
+        "live": {
+          "ar": true,
+          "en": false
+        },
         "pan": true,
-        "screens": [
-          "/projects/ard-w-talab-qatar/web/home.webp"
-        ]
+        "screens": {
+          "ar": [
+            "/projects/ard-w-talab-qatar/web/home.webp"
+          ],
+          "en": [
+            "/projects/ard-w-talab-qatar/web/home-en.webp",
+            "/projects/ard-w-talab-qatar/web/categories-en.webp",
+            "/projects/ard-w-talab-qatar/web/services-en.webp"
+          ]
+        }
       },
       "phone": {
         "label": {
-          "ar": "التطبيق",
+          "ar": "على الموبايل",
           "en": "App"
         },
-        "screens": [
-          "/projects/ard-w-talab-qatar/1-home.webp",
-          "/projects/ard-w-talab-qatar/2-my-ads.webp",
-          "/projects/ard-w-talab-qatar/3-chat.webp"
-        ]
+        "screens": {
+          "ar": [
+            "/projects/ard-w-talab-qatar/mobile/home.webp",
+            "/projects/ard-w-talab-qatar/mobile/categories.webp",
+            "/projects/ard-w-talab-qatar/mobile/services.webp"
+          ],
+          "en": [
+            "/projects/ard-w-talab-qatar/1-home.webp",
+            "/projects/ard-w-talab-qatar/2-my-ads.webp",
+            "/projects/ard-w-talab-qatar/3-chat.webp"
+          ]
+        }
       }
     },
     {
@@ -159,28 +176,46 @@
       "links": {
         "appStore": "",
         "googlePlay": "",
-        "website": "https://salemax.vercel.app/"
+        "website": {
+          "ar": "https://salemax.vercel.app/",
+          "en": "https://salemax.vercel.app/?lang=en"
+        }
       },
       "web": {
         "live": false,
         "pan": false,
-        "screens": [
-          "/projects/salemax/web/home.webp",
-          "/projects/salemax/web/inside.webp",
-          "/projects/salemax/web/services.webp",
-          "/projects/salemax/web/journey.webp"
-        ]
+        "screens": {
+          "ar": [
+            "/projects/salemax/web/home.webp",
+            "/projects/salemax/web/inside.webp",
+            "/projects/salemax/web/services.webp",
+            "/projects/salemax/web/journey.webp"
+          ],
+          "en": [
+            "/projects/salemax/web/home-en.webp",
+            "/projects/salemax/web/inside-en.webp",
+            "/projects/salemax/web/services-en.webp",
+            "/projects/salemax/web/journey-en.webp"
+          ]
+        }
       },
       "phone": {
         "label": {
           "ar": "على الموبايل",
           "en": "On mobile"
         },
-        "screens": [
-          "/projects/salemax/mobile/home.webp",
-          "/projects/salemax/mobile/services.webp",
-          "/projects/salemax/mobile/journey.webp"
-        ]
+        "screens": {
+          "ar": [
+            "/projects/salemax/mobile/home.webp",
+            "/projects/salemax/mobile/services.webp",
+            "/projects/salemax/mobile/journey.webp"
+          ],
+          "en": [
+            "/projects/salemax/mobile/home-en.webp",
+            "/projects/salemax/mobile/services-en.webp",
+            "/projects/salemax/mobile/journey-en.webp"
+          ]
+        }
       }
     }
   ]

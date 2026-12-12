@@ -15,12 +15,14 @@ export function ProjectIcon({ project, wide = false, className = "" }) {
 
 /* App Store, Google Play and website. A link left empty is not shown. */
 function ProjectLinks({ links = {} }) {
-  const { pick } = useLang();
+  const { t, pick } = useLang();
   const list = [
     [links.appStore, FaApple, pick("Download on the", "حمّل من"), "App Store"],
     [links.googlePlay, FaGooglePlay, pick("Get it on", "حمّل من"), "Google Play"],
     [links.website, FiGlobe, pick("Visit the", "زيارة"), pick("Website", "الموقع")],
-  ].filter(([href]) => href);
+  ]
+    .map(([href, ...rest]) => [t(href), ...rest])
+    .filter(([href]) => href);
   return (
     <div className="mt-8 flex flex-wrap gap-3">
       {list.map(([href, Icon, top, bottom]) => (
@@ -59,7 +61,7 @@ export function ProjectSection({ project: p, flip }) {
               <ProjectLinks links={p.links} />
             </Reveal>
             <Reveal delay={0.1} className="min-w-0">
-              <Showcase project={p} />
+              <Showcase key={lang} project={p} />
             </Reveal>
           </div>
           {p.features?.length > 0 && (

@@ -77,9 +77,13 @@ export function Showcase({ project }) {
   const ref = useRef(null);
   const near = useInView(ref, { once: true, margin: "400px 0px" });
   const visible = useInView(ref);
-  const web = project.web?.screens?.length || project.web?.live ? project.web : null;
-  const phone = project.phone?.screens?.length ? project.phone : null;
-  const url = project.links?.website;
+  // any of these can differ by language, so the preview matches the page
+  const local = (device) => device && { ...device, live: t(device.live), screens: t(device.screens) ?? [] };
+  const url = t(project.links?.website);
+  let web = local(project.web);
+  if (!web?.screens.length && !(web?.live && url)) web = null;
+  let phone = local(project.phone);
+  if (!phone?.screens.length) phone = null;
   const live = Boolean(web?.live && url);
 
   const [tab, setTab] = useState(web ? "web" : "phone");
@@ -139,7 +143,7 @@ export function Showcase({ project }) {
               <div className="relative pb-[9%] pe-[5%]">
                 <motion.div {...float(0)}>
                   <BrowserFrame
-                    url={url?.replace(/^https?:\/\/|\/$/g, "")}
+                    url={url && new URL(url).host}
                     badge={
                       live &&
                       ready && (
@@ -151,7 +155,7 @@ export function Showcase({ project }) {
                     }
                   >
                     <div className="relative aspect-[16/10]">
-                      {web.screens?.length > 0 && <Screen src={at(web.screens)} />}
+                      {web.screens.length > 0 && <Screen src={at(web.screens)} />}
                       {live && near && (
                         <LiveSite url={url} title={t(project.name)} using={using} pan={Boolean(web.pan) && !reduce} moving={visible && tab === "web"} onReady={() => setReady(true)} />
                       )}
