@@ -1,15 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import {
   motion,
-  useAnimationFrame,
   useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
-  useVelocity,
 } from "framer-motion";
-import { useLang } from "../lib/i18n";
 
 /* ── Fixed background for the whole site ────────────────────────
    Soft maroon glows, drifting outline shapes and rising
@@ -140,113 +137,5 @@ export function ScrollProgress() {
       style={{ scaleX }}
       className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-[linear-gradient(90deg,#680313,#e0405a,#ff8aa0)] shadow-[0_0_12px_#e0405a] rtl:origin-right"
     />
-  );
-}
-
-/* ── Paragraph whose words light up one by one while scrolling ───
-   Wrap words in *stars* to colour them. */
-function Word({ children, progress, range, hot }) {
-  const opacity = useTransform(progress, range, [0.12, 1]);
-  const y = useTransform(progress, range, [10, 0]);
-  return (
-    <motion.span style={{ opacity, y }} className={`me-[0.28em] inline-block ${hot ? "text-brand-grad-light" : ""}`}>
-      {children}
-    </motion.span>
-  );
-}
-
-export function ScrollWords({ text, className = "" }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 50%"] });
-  const words = text.split(" ");
-  return (
-    <p ref={ref} className={className} aria-label={text.replaceAll("*", "")}>
-      {words.map((w, i) => {
-        const start = i / words.length;
-        const hot = w.includes("*");
-        return (
-          <Word key={i} progress={scrollYProgress} range={[start, start + 1.5 / words.length]} hot={hot}>
-            {w.replaceAll("*", "")}
-          </Word>
-        );
-      })}
-    </p>
-  );
-}
-
-/* ── Marquee whose speed and direction follow the scroll ───────── */
-const wrap = (min, max, v) => {
-  const r = max - min;
-  return ((((v - min) % r) + r) % r) + min;
-};
-
-export function VelocityMarquee({ children, base = 2.5, className = "" }) {
-  const reduce = useReducedMotion();
-  const { ar } = useLang();
-  const baseX = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
-  const factor = useTransform(velocity, [0, 1000], [0, 4], { clamp: false });
-  const skewX = useTransform(velocity, [-2500, 2500], [10, -10]);
-  const x = useTransform(baseX, (v) => `${wrap(-50, -25, v)}%`);
-  const dir = useRef(1);
-
-  useAnimationFrame((_, delta) => {
-    if (reduce) return;
-    let move = dir.current * base * (delta / 1000);
-    const f = factor.get();
-    if (f < 0) dir.current = -1;
-    else if (f > 0) dir.current = 1;
-    move += dir.current * move * Math.abs(f);
-    baseX.set(baseX.get() + (ar ? -move : move));
-  });
-
-  return (
-    <div className={`overflow-hidden ${className}`} dir="ltr">
-      <motion.div className="flex w-max flex-nowrap" style={{ x, skewX }}>
-        {[0, 1, 2, 3].map((k) => (
-          <div key={k} className="flex shrink-0 items-center" aria-hidden={k > 0}>
-            {children}
-          </div>
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
-/* ── Outline shapes drifting inside a light section ───────────── */
-export function Drift({ className = "" }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const a = useTransform(scrollYProgress, [0, 1], [120, -220]);
-  const b = useTransform(scrollYProgress, [0, 1], [-80, 200]);
-  const r = useTransform(scrollYProgress, [0, 1], [0, 220]);
-  const r2 = useTransform(scrollYProgress, [0, 1], [40, -180]);
-  return (
-    <div ref={ref} aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden text-brand/15 ${className}`}>
-      <motion.div className="absolute end-[6%] top-[10%]" style={{ y: a, rotate: r }}>
-        <svg width="150" height="150" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <circle cx="50" cy="50" r="46" />
-          <circle cx="50" cy="50" r="30" strokeDasharray="4 6" />
-        </svg>
-      </motion.div>
-      <motion.div className="absolute start-[4%] top-[45%]" style={{ y: b, rotate: r2 }}>
-        <svg width="90" height="90" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="10" y="10" width="80" height="80" rx="16" />
-        </svg>
-      </motion.div>
-      <motion.div className="absolute end-[30%] bottom-[8%]" style={{ y: b, rotate: r }}>
-        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="5">
-          <path d="M50 8 V92 M8 50 H92" />
-        </svg>
-      </motion.div>
-      <motion.div className="absolute start-[22%] top-[6%] text-brand/20" style={{ y: a }}>
-        <svg width="110" height="110" viewBox="0 0 100 100" fill="currentColor">
-          {Array.from({ length: 25 }, (_, i) => (
-            <circle key={i} cx={10 + (i % 5) * 20} cy={10 + Math.floor(i / 5) * 20} r="2.4" />
-          ))}
-        </svg>
-      </motion.div>
-    </div>
   );
 }

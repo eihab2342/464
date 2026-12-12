@@ -1,0 +1,167 @@
+{
+  "company": {
+    "name": {
+      "ar": "646 للحلول البرمجية",
+      "en": "646 For Software Solutions"
+    },
+    "logo": "/logo-646.png",
+    "city": {
+      "ar": "الدوحة، قطر",
+      "en": "Doha, Qatar"
+    }
+  },
+  "hero": {
+    "title": {
+      "ar": [
+        "646 للحلول البرمجية"
+      ],
+      "en": [
+        "646 For",
+        "Software Solutions"
+      ]
+    },
+    "text": {
+      "ar": "الشركة المالكة لمشروعَي عرض وطلب قطر وسيل ماكس.",
+      "en": "The company behind Ard w Talab Qatar and SaleMax."
+    }
+  },
+  "projects": [
+    {
+      "slug": "ard-w-talab-qatar",
+      "name": {
+        "en": "Ard w Talab Qatar",
+        "ar": "عرض وطلب قطر"
+      },
+      "logo": "/projects/ard-w-talab-qatar/logo.png",
+      "icon": "/projects/ard-w-talab-qatar/logo.png",
+      "color": "#8a1538",
+      "sector": {
+        "en": "Classifieds marketplace",
+        "ar": "تطبيق بيع وشراء"
+      },
+      "tagline": {
+        "en": "Qatar's marketplace to post, find and ask for anything.",
+        "ar": "سوق قطر لعرض أي شيء وطلبه والعثور عليه."
+      },
+      "about": {
+        "ar": "تطبيق يجمع المشترين والبائعين والشركات في قطر في مكان واحد. اعرض ما تبيعه أو تؤجره، واطلب ما تحتاجه، وتصفّح الأقسام من العقارات إلى السيارات، وتفاوض على السعر مباشرة داخل المحادثة.",
+        "en": "One app that brings buyers, sellers and businesses in Qatar together. Post what you sell or rent, ask for what you need, browse everything from property to cars, and agree on the price right in the chat."
+      },
+      "features": [
+        {
+          "title": {
+            "en": "Offers & requests",
+            "ar": "عروض وطلبات"
+          },
+          "text": {
+            "en": "Post what you sell or rent, or tell sellers exactly what you are looking for.",
+            "ar": "انشر ما تبيعه أو تؤجره، أو أخبر البائعين بما تبحث عنه بالضبط."
+          }
+        },
+        {
+          "title": {
+            "en": "Business stories",
+            "ar": "حالات الشركات"
+          },
+          "text": {
+            "en": "Real-estate companies and stores share statuses that appear at the top of the app.",
+            "ar": "تنشر شركات العقارات والمتاجر حالات تظهر في أعلى التطبيق."
+          }
+        },
+        {
+          "title": {
+            "en": "Chat & price offers",
+            "ar": "محادثة وعروض أسعار"
+          },
+          "text": {
+            "en": "Talk to the advertiser about a listing and send your own price offer in the chat.",
+            "ar": "تحدّث مع المعلن عن الإعلان وأرسل عرض السعر الخاص بك داخل المحادثة."
+          }
+        }
+      ],
+      "links": {
+        "appStore": "https://apps.apple.com/qa/app/id6744091784",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.talab.white",
+        "website": "https://talab-qatar.vercel.app/"
+      },
+      "view": "phone",
+      "screens": [
+        "/projects/ard-w-talab-qatar/1-home.webp",
+        "/projects/ard-w-talab-qatar/2-my-ads.webp",
+        "/projects/ard-w-talab-qatar/3-chat.webp"
+      ],
+      "phoneScreens": []
+    },
+    {
+      "slug": "salemax",
+      "name": {
+        "en": "SaleMax",
+        "ar": "سيل ماكس"
+      },
+      "logo": "/projects/salemax/logo.png",
+      "icon": "/projects/salemax/mark.png",
+      "color": "#d10a3c",
+      "sector": {
+        "en": "Websites & mobile apps",
+        "ar": "تطوير المواقع والتطبيقات"
+      },
+      "tagline": {
+        "en": "Websites. Mobile apps. One focus: your project.",
+        "ar": "مواقع إلكترونية. تطبيقات موبايل. هدف واحد: نجاح مشروعك."
+      },
+      "about": {
+        "ar": "سيل ماكس تصمّم وتطوّر المواقع الإلكترونية وتطبيقات الموبايل، من مواقع الشركات والمتاجر الإلكترونية إلى تطبيقات آيفون وأندرويد، وترافق كل مشروع من الفكرة حتى الإطلاق.",
+        "en": "SaleMax designs and builds websites and mobile apps, from company sites and online stores to iPhone and Android apps, and stays with each project from the idea to launch."
+      },
+      "features": [
+        {
+          "title": {
+            "en": "Website design & development",
+            "ar": "تصميم وتطوير المواقع"
+          },
+          "text": {
+            "en": "Company websites, online stores and platforms that present the business clearly.",
+            "ar": "مواقع شركات ومتاجر ومنصات تعرض النشاط بوضوح وتسهّل وصول العميل للخدمة."
+          }
+        },
+        {
+          "title": {
+            "en": "Mobile app development",
+            "ar": "تطوير تطبيقات الموبايل"
+          },
+          "text": {
+            "en": "iPhone and Android apps for shopping, booking, delivery and services.",
+            "ar": "تطبيقات آيفون وأندرويد للتسوق والحجز والتوصيل والخدمات."
+          }
+        },
+        {
+          "title": {
+            "en": "Connected features",
+            "ar": "وظائف متكاملة"
+          },
+          "text": {
+            "en": "Online payments, bookings, delivery, WhatsApp, order management and reports.",
+            "ar": "الدفع الإلكتروني والحجوزات والتوصيل وواتساب وإدارة الطلبات والتقارير."
+          }
+        }
+      ],
+      "links": {
+        "appStore": "",
+        "googlePlay": "",
+        "website": "https://salemax.vercel.app/"
+      },
+      "view": "browser",
+      "screens": [
+        "/projects/salemax/web/1-hero.webp",
+        "/projects/salemax/web/2-services.webp",
+        "/projects/salemax/web/4-our-work.webp",
+        "/projects/salemax/web/5-journey.webp"
+      ],
+      "phoneScreens": [
+        "/projects/salemax/mobile/1-hero.webp",
+        "/projects/salemax/mobile/2-services.webp",
+        "/projects/salemax/mobile/3-our-work.webp"
+      ]
+    }
+  ]
+}

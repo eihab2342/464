@@ -15,19 +15,18 @@ export function startSmoothScroll() {
     wheelMultiplier: 1,
     smoothWheel: true,
     syncTouch: false,
-    anchors: true,
+    anchors: false,
     autoRaf: true,
   });
   return lenis;
 }
 
-/* Scroll to an element (respecting its scroll-margin-top) or to a y position */
+/* Scroll to an element (its scroll-margin-top is respected) or a y position */
 export function scrollToTarget(target, { immediate = false } = {}) {
-  if (typeof target !== "number") {
-    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-    if (lenis) return lenis.scrollTo(target, { offset: -margin, immediate, duration: 1.4 });
-    return target.scrollIntoView({ behavior: immediate ? "auto" : "smooth" });
+  if (lenis) {
+    lenis.resize(); // the page height changes once the content is loaded
+    return lenis.scrollTo(target, { immediate, force: true, duration: 1.4 });
   }
-  if (lenis) return lenis.scrollTo(target, { immediate, force: true });
-  window.scrollTo(0, target);
+  if (typeof target === "number") return window.scrollTo(0, target);
+  target.scrollIntoView({ behavior: immediate ? "auto" : "smooth" });
 }

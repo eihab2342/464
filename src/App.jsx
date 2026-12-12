@@ -1,49 +1,54 @@
+import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { LangProvider } from "./lib/i18n";
-import { Header, ScrollManager, WhatsAppFab } from "./components/Layout";
+import { LangProvider, useLang } from "./lib/i18n";
+import { SiteProvider, useSite } from "./lib/site";
+import { Footer, Header, ScrollManager } from "./components/Layout";
 import { Ambient, ScrollProgress } from "./components/Ambient";
-import Home from "./pages/Home";
-import Work from "./pages/Work";
-import CompanyPage from "./pages/CompanyPage";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
+import { Hero } from "./components/Hero";
+import { ProjectSection } from "./components/Project";
 
-// Arabic routes at "/", English routes under "/en"
-const pages = [
-  ["", <Home />],
-  ["work", <Work />],
-  ["work/:slug", <CompanyPage />],
-  ["contact", <Contact />],
-];
+/* One page: a simple hero, then one section per project */
+function Page() {
+  const { company, projects } = useSite();
+  const { t } = useLang();
+  const title = [t(company.name), projects.map((p) => t(p.name)).join(" · ")].join(" | ");
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+  return (
+    <main>
+      <Hero />
+      {projects.map((p, i) => (
+        <ProjectSection key={p.slug} project={p} flip={i % 2 === 1} />
+      ))}
+    </main>
+  );
+}
 
-// old links (/companies, /companies/salemax …) → /work
+/* Old links (/work/salemax, /contact …) lead to the matching section */
 function Legacy() {
+  const { projects } = useSite();
   const { pathname } = useLocation();
-  const en = pathname.startsWith("/en");
-  const slug = pathname.split("/companies/")[1];
-  return <Navigate replace to={`${en ? "/en" : ""}/work${slug ? `/${slug}` : ""}`} />;
+  const home = pathname.startsWith("/en/") ? "/en" : "/";
+  const p = projects.find((x) => pathname.split("/").includes(x.slug));
+  return <Navigate replace to={p ? `${home}#${p.slug}` : home} />;
 }
 
 export default function App() {
   return (
     <LangProvider>
       <Ambient />
-      <ScrollProgress />
-      <ScrollManager />
-      <Header />
-      <Routes>
-        {pages.map(([path, el]) => (
-          <Route key={path} path={`/${path}`} element={el} />
-        ))}
-        {pages.map(([path, el]) => (
-          <Route key={`en-${path}`} path={`/en${path ? `/${path}` : ""}`} element={el} />
-        ))}
-        {["/companies", "/companies/:slug", "/en/companies", "/en/companies/:slug"].map((p) => (
-          <Route key={p} path={p} element={<Legacy />} />
-        ))}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <WhatsAppFab />
+      <SiteProvider>
+        <ScrollProgress />
+        <ScrollManager />
+        <Header />
+        <Routes>
+          <Route path="/" element={<Page />} />
+          <Route path="/en" element={<Page />} />
+          <Route path="*" element={<Legacy />} />
+        </Routes>
+        <Footer />
+      </SiteProvider>
     </LangProvider>
   );
 }

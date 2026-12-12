@@ -1,11 +1,10 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { company } from "../data/company";
-import { useLang } from "../lib/i18n";
+import { useSite } from "../lib/site";
 import { Rings } from "./motion";
 
 /* Logo lockup: round 646 badge + wordmark */
 export function Logo({ size = "md" }) {
-  const { t } = useLang();
+  const { company } = useSite();
   const big = size === "lg";
   return (
     <span className="inline-flex items-center gap-3" dir="ltr">
@@ -19,7 +18,7 @@ export function Logo({ size = "md" }) {
       <span className="leading-none">
         <span className={`block font-[Kanit] font-black tracking-tight text-white ${big ? "text-3xl" : "text-2xl"}`}>646</span>
         <span className="mt-0.5 block text-[0.55rem] font-medium uppercase tracking-[0.22em] text-steel">
-          {t({ en: "Software Solutions", ar: "Software Solutions" })}
+          Software Solutions
         </span>
       </span>
     </span>
