@@ -21,8 +21,10 @@ Every text is `{ "ar": "…", "en": "…" }`. Each item in `projects` has:
 | `slug` | Section id, e.g. `/#salemax` |
 | `logo`, `icon`, `color` | Branding (`icon` is the square logo) |
 | `links` | `appStore`, `googlePlay`, `website`. An empty link hides its button |
-| `view` | `phone` (three phones) or `browser` (browser window plus a phone) |
-| `screens`, `phoneScreens` | Images shown inside the devices |
+| `web.live` | `true` embeds the real website (`links.website`) in the browser frame. The site must allow it: no `X-Frame-Options`, and a CSP `frame-ancestors` that includes this domain |
+| `web.pan` | Slowly moves down the live page. Leave `false` for sites built on full-height sections |
+| `web.screens` | Screenshots, shown while the live site loads or when `live` is `false` |
+| `phone` | `label` of the tab and `screens` shown in the phones |
 | `features` | Short points under the profile |
 
 Adding a project to the list adds a section, a hero shortcut and a menu link.

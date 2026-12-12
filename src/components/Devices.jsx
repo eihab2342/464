@@ -24,7 +24,7 @@ export function PhoneFrame({ children, className = "", style }) {
 }
 
 /* ── browser frame ───────────────────────────────────────── */
-export function BrowserFrame({ children, url, className = "" }) {
+export function BrowserFrame({ children, url, badge, className = "" }) {
   return (
     <div className={`overflow-hidden rounded-[18px] border border-white/15 bg-[#1b1416] shadow-[0_40px_80px_-30px_#000] ${className}`}>
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5" dir="ltr">
@@ -32,6 +32,7 @@ export function BrowserFrame({ children, url, className = "" }) {
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         <span className="mx-auto w-1/2 truncate rounded-full bg-white/10 px-3 py-1 text-center text-[10px] text-white/60">{url}</span>
+        <span className="flex min-w-[42px] items-center justify-end gap-1.5 text-[11px] text-white/80">{badge}</span>
       </div>
       <div className="bg-white">{children}</div>
     </div>

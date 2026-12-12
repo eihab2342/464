@@ -84,13 +84,24 @@
         "googlePlay": "https://play.google.com/store/apps/details?id=com.talab.white",
         "website": "https://talab-qatar.vercel.app/"
       },
-      "view": "phone",
-      "screens": [
-        "/projects/ard-w-talab-qatar/1-home.webp",
-        "/projects/ard-w-talab-qatar/2-my-ads.webp",
-        "/projects/ard-w-talab-qatar/3-chat.webp"
-      ],
-      "phoneScreens": []
+      "web": {
+        "live": true,
+        "pan": true,
+        "screens": [
+          "/projects/ard-w-talab-qatar/web/home.webp"
+        ]
+      },
+      "phone": {
+        "label": {
+          "ar": "التطبيق",
+          "en": "App"
+        },
+        "screens": [
+          "/projects/ard-w-talab-qatar/1-home.webp",
+          "/projects/ard-w-talab-qatar/2-my-ads.webp",
+          "/projects/ard-w-talab-qatar/3-chat.webp"
+        ]
+      }
     },
     {
       "slug": "salemax",
@@ -150,18 +161,27 @@
         "googlePlay": "",
         "website": "https://salemax.vercel.app/"
       },
-      "view": "browser",
-      "screens": [
-        "/projects/salemax/web/1-hero.webp",
-        "/projects/salemax/web/2-services.webp",
-        "/projects/salemax/web/4-our-work.webp",
-        "/projects/salemax/web/5-journey.webp"
-      ],
-      "phoneScreens": [
-        "/projects/salemax/mobile/1-hero.webp",
-        "/projects/salemax/mobile/2-services.webp",
-        "/projects/salemax/mobile/3-our-work.webp"
-      ]
+      "web": {
+        "live": false,
+        "pan": false,
+        "screens": [
+          "/projects/salemax/web/home.webp",
+          "/projects/salemax/web/inside.webp",
+          "/projects/salemax/web/services.webp",
+          "/projects/salemax/web/journey.webp"
+        ]
+      },
+      "phone": {
+        "label": {
+          "ar": "على الموبايل",
+          "en": "On mobile"
+        },
+        "screens": [
+          "/projects/salemax/mobile/home.webp",
+          "/projects/salemax/mobile/services.webp",
+          "/projects/salemax/mobile/journey.webp"
+        ]
+      }
     }
   ]
 }
