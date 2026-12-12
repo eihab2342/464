@@ -22,14 +22,14 @@
     },
     "text": {
       "ar": "الشركة المالكة لمشروعَي عرض وطلب قطر وسيل ماكس.",
-      "en": "The company behind Ard w Talab Qatar and SaleMax."
+      "en": "The company behind Talab | Qatar and SaleMax."
     }
   },
   "projects": [
     {
       "slug": "ard-w-talab-qatar",
       "name": {
-        "en": "Ard w Talab Qatar",
+        "en": "Talab | Qatar",
         "ar": "عرض وطلب قطر"
       },
       "logo": "/projects/ard-w-talab-qatar/logo.png",

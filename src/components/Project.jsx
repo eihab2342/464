@@ -155,7 +155,7 @@ export function ProjectSection({ project: p, flip }) {
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
             <Reveal className={flip ? "lg:order-2" : ""}>
               <ProjectIcon project={p} wide className="h-20 w-44 !rounded-2xl !p-3" />
-              <SplitTitle key={lang} lines={t(p.name)} letterClass="text-chrome-light" className="mt-7 text-[clamp(1.9rem,3.8vw,3rem)]" />
+              <SplitTitle key={lang} lines={t(p.name)} letterClass="text-chrome-light" className="mt-7 normal-case text-[clamp(1.9rem,3.8vw,3rem)]" />
               <p className="mt-3 text-lg text-steel md:text-xl">{t(p.tagline)}</p>
               <p className="mt-5 max-w-xl leading-relaxed text-mist">{t(p.about)}</p>
               <ProjectLinks links={p.links} />

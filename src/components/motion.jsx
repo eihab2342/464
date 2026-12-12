@@ -36,7 +36,7 @@ export function SplitTitle({ lines, as = "h2", className = "", letterClass = "",
                     return (
                       <motion.span
                         key={n}
-                        className={`inline-block origin-bottom ${rtl ? "-mb-[0.3em] pb-[0.3em]" : ""} ${letterClass}`}
+                        className={`inline-block origin-bottom -mb-[0.3em] pb-[0.3em] ${letterClass}`}
                         style={{ transformStyle: "preserve-3d" }}
                         variants={{
                           hidden: { opacity: 0, rotateX: -95, y: "0.4em" },
