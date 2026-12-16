@@ -28,3 +28,7 @@ Every text is `{ "ar": "…", "en": "…" }`. Links, `web.live` and `screens` ca
 | `features` | Short points under the profile |
 
 Adding a project to the list adds a section, a hero shortcut and a menu link.
+
+## Dashboard
+
+`dashboard/` is the Laravel admin that edits this content. See [dashboard/README.md](dashboard/README.md).
