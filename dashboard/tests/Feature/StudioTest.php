@@ -113,4 +113,14 @@ class StudioTest extends TestCase
         $src = $this->postJson('/admin/media', ['image' => UploadedFile::fake()->image('logo.png')])->assertCreated()->json('src');
         $this->getJson('/admin/media')->assertOk()->assertJsonFragment(['src' => $src, 'name' => 'logo.png']);
     }
+
+    public function test_setup_creates_the_first_admin_then_goes_inert(): void
+    {
+        $this->postJson('/api/setup', ['password' => 'short'])->assertUnprocessable();
+        $this->postJson('/api/setup', ['password' => 'a-strong-password'])->assertOk()->assertJson(['ok' => true, 'email' => 'admin@646.qa']);
+        $this->assertTrue(auth()->attempt(['email' => 'admin@646.qa', 'password' => 'a-strong-password']));
+
+        $this->postJson('/api/setup', ['email' => 'other@646.qa', 'password' => 'another-password'])->assertForbidden();
+        $this->assertSame(1, User::count());
+    }
 }
