@@ -8,6 +8,25 @@
     "city": {
       "ar": "الدوحة، قطر",
       "en": "Doha, Qatar"
+    },
+    "about": {
+      "ar": "",
+      "en": ""
+    },
+    "email": "",
+    "tel": "",
+    "social": {
+      "instagram": "",
+      "facebook": "",
+      "x": "",
+      "linkedin": "",
+      "tiktok": "",
+      "youtube": "",
+      "whatsapp": ""
+    },
+    "privacy": {
+      "ar": "",
+      "en": ""
     }
   },
   "hero": {

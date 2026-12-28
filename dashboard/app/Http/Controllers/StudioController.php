@@ -29,9 +29,23 @@ class StudioController extends Controller
         return response()->json($site);
     }
 
+    /** Footer fields added after the first content was saved; filled in so the editor always shows them. */
+    private const FOOTER_DEFAULTS = [
+        'about' => ['ar' => '', 'en' => ''],
+        'email' => '',
+        'tel' => '',
+        'social' => ['instagram' => '', 'facebook' => '', 'x' => '', 'linkedin' => '', 'tiktok' => '', 'youtube' => '', 'whatsapp' => ''],
+        'privacy' => ['ar' => '', 'en' => ''],
+    ];
+
     public function index(): View
     {
         $content = Content::where('key', 'site')->firstOrFail();
+
+        $draft = $content->draft;
+        $draft['company'] += self::FOOTER_DEFAULTS;
+        $draft['company']['social'] += self::FOOTER_DEFAULTS['social'];
+        $content->draft = $draft;
 
         return view('cms.studio', ['content' => $content, 'revisions' => DB::table('content_revisions')->where('content_id', $content->id)->latest('id')->limit(20)->get()]);
     }

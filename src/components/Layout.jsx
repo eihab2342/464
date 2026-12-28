@@ -1,10 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FiGlobe } from "react-icons/fi";
+import { FiGlobe, FiMail, FiPhone, FiX } from "react-icons/fi";
+import { FaInstagram, FaFacebookF, FaXTwitter, FaLinkedinIn, FaTiktok, FaYoutube, FaWhatsapp } from "react-icons/fa6";
 import { useLang } from "../lib/i18n";
 import { useSite } from "../lib/site";
 import { scrollToTarget } from "../lib/smooth";
 import { Logo } from "./Brand";
+
+const NETWORKS = [
+  ["instagram", FaInstagram],
+  ["facebook", FaFacebookF],
+  ["x", FaXTwitter],
+  ["linkedin", FaLinkedinIn],
+  ["tiktok", FaTiktok],
+  ["youtube", FaYoutube],
+  ["whatsapp", FaWhatsapp],
+];
 
 export function Header() {
   const { projects } = useSite();
@@ -33,15 +44,82 @@ export function Header() {
 
 export function Footer() {
   const { company } = useSite();
-  const { t } = useLang();
+  const { t, pick } = useLang();
+  const [showPrivacy, setShowPrivacy] = useState(false);
+  const about = t(company.about);
+  const privacy = t(company.privacy);
+  const social = NETWORKS.filter(([k]) => company.social?.[k]);
+  const { email, tel } = company;
+  const hasContact = about || social.length > 0 || email || tel;
   return (
     <footer className="mx-auto max-w-7xl px-4 pb-8 sm:px-8">
-      <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-        <Logo />
-        <p className="text-sm text-mist">
-          © {new Date().getFullYear()} {t(company.name)} · {t(company.city)}
-        </p>
+      <div className="border-t border-white/10 pt-10">
+        {hasContact && (
+          <div className="flex flex-col gap-8 pb-10 md:flex-row md:items-start md:justify-between">
+            <div className="max-w-md">
+              <Logo />
+              {about && <p className="mt-4 text-sm leading-relaxed text-mist">{about}</p>}
+            </div>
+            <div className="flex flex-col gap-5">
+              {social.length > 0 && (
+                <div className="flex gap-3 md:justify-end">
+                  {social.map(([k, Icon]) => (
+                    <a
+                      key={k}
+                      href={company.social[k]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={k}
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-mist transition-colors hover:border-white hover:text-white"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  ))}
+                </div>
+              )}
+              <div className="flex flex-col gap-2 text-sm text-mist md:items-end">
+                {email && (
+                  <a href={`mailto:${email}`} className="inline-flex items-center gap-2 hover:text-white">
+                    <FiMail className="h-4 w-4" />
+                    {email}
+                  </a>
+                )}
+                {tel && (
+                  <a href={`tel:${tel.replace(/\s+/g, "")}`} dir="ltr" className="inline-flex items-center gap-2 hover:text-white">
+                    <FiPhone className="h-4 w-4" />
+                    {tel}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm text-mist sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {t(company.name)} · {t(company.city)}
+          </p>
+          {privacy && (
+            <button onClick={() => setShowPrivacy(true)} className="hover:text-white">
+              {pick("Privacy Policy", "سياسة الخصوصية")}
+            </button>
+          )}
+        </div>
       </div>
+
+      {privacy && showPrivacy && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" onClick={() => setShowPrivacy(false)}>
+          <div
+            className="relative max-h-[80vh] w-full max-w-2xl overflow-auto rounded-2xl border border-white/10 bg-ink-2 p-6 sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button onClick={() => setShowPrivacy(false)} aria-label={pick("Close", "إغلاق")} className="absolute end-4 top-4 text-mist hover:text-white">
+              <FiX className="h-5 w-5" />
+            </button>
+            <h2 className="text-xl font-semibold">{pick("Privacy Policy", "سياسة الخصوصية")}</h2>
+            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-mist">{privacy}</p>
+          </div>
+        </div>
+      )}
     </footer>
   );
 }

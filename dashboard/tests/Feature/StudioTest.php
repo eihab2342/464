@@ -114,6 +114,31 @@ class StudioTest extends TestCase
         $this->getJson('/admin/media')->assertOk()->assertJsonFragment(['src' => $src, 'name' => 'logo.png']);
     }
 
+    public function test_footer_fields_save_and_reject_bad_social_links(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $draft = $this->site()->draft;
+        $draft['company']['about'] = ['ar' => 'عن الشركة', 'en' => 'About us'];
+        $draft['company']['email'] = 'hi@646.qa';
+        $draft['company']['social']['instagram'] = 'https://instagram.com/646';
+
+        $draft['company']['social']['facebook'] = 'not-a-url';
+        $this->send($draft, action: 'publish')->assertStatus(422)->assertJsonValidationErrors(['draft.company.social.facebook']);
+
+        $draft['company']['social']['facebook'] = '';
+        $this->send($draft, action: 'publish')->assertOk();
+        $this->assertSame('https://instagram.com/646', $this->site()->published['company']['social']['instagram']);
+    }
+
+    public function test_editor_fills_missing_footer_fields_for_old_content(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $row = $this->site();
+        $row->update(['draft' => ['company' => ['name' => ['ar' => 'x', 'en' => 'x'], 'logo' => '/logo-646.png'], 'projects' => []]]);
+
+        $this->get('/admin')->assertOk()->assertSee('"social":{"instagram"', false)->assertSee('"privacy"', false);
+    }
+
     public function test_setup_creates_the_first_admin_then_goes_inert(): void
     {
         $this->postJson('/api/setup', ['password' => 'short'])->assertUnprocessable();

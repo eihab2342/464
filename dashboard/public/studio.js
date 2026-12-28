@@ -4,7 +4,7 @@ const boot = JSON.parse(document.getElementById('studio-data').textContent);
 const $ = id => document.getElementById(id);
 const frame = $('preview');
 const csrf = document.querySelector('meta[name=csrf-token]').content;
-const labels = {name:'الاسم',logo:'اللوجو',city:'المدينة',title:'العنوان',text:'النص',slug:'الرابط المختصر (إنجليزي)',icon:'الأيقونة',color:'اللون',tagline:'الوصف المختصر',about:'نبذة',features:'المزايا',links:'الروابط (الفارغ لا يظهر)',appStore:'App Store',googlePlay:'Google Play',website:'الموقع',web:'معاينة الموقع',live:'معاينة مباشرة',pan:'تحريك الصفحة تلقائيًا',screens:'الصور',phone:'معاينة الموبايل',label:'اسم التبويب'};
+const labels = {name:'الاسم',logo:'اللوجو',city:'المدينة',title:'العنوان',text:'النص',slug:'الرابط المختصر (إنجليزي)',icon:'الأيقونة',color:'اللون',tagline:'الوصف المختصر',about:'نبذة (الفوتر)',features:'المزايا',links:'الروابط (الفارغ لا يظهر)',appStore:'App Store',googlePlay:'Google Play',website:'الموقع',web:'معاينة الموقع',live:'معاينة مباشرة',pan:'تحريك الصفحة تلقائيًا',screens:'الصور',phone:'معاينة الموبايل',label:'اسم التبويب',email:'البريد الإلكتروني (الفوتر)',tel:'الهاتف (الفوتر)',social:'روابط التواصل (الفارغ لا يظهر)',instagram:'إنستجرام',facebook:'فيسبوك',x:'X (تويتر)',linkedin:'لينكدإن',tiktok:'تيك توك',youtube:'يوتيوب',whatsapp:'واتساب',privacy:'سياسة الخصوصية (الفوتر)'};
 // MySQL does not keep the order of JSON keys, so fields follow the order of `labels`
 const order = Object.keys(labels);
 const keysOf = value => Object.keys(value).sort((a, b) => order.indexOf(a) - order.indexOf(b));
@@ -103,11 +103,11 @@ function field(path, key, parent) {
     label.append(button('▧ اختيار / استبدال الصورة', () => openMedia(path), 'image-choose'));
     return parent.append(label);
   }
-  const long = lines || ['text', 'about', 'tagline'].includes(key);
+  const long = lines || ['text', 'about', 'tagline', 'privacy'].includes(key);
   const input = el(long ? 'textarea' : 'input');
-  if (long) input.rows = key === 'about' ? 6 : 3;
+  if (long) input.rows = key === 'privacy' ? 12 : key === 'about' ? 6 : 3;
   if (typeof value === 'boolean') { input.type = 'checkbox'; input.checked = value; }
-  else { input.value = lines ? value.join('\n') : value ?? ''; input.dir = path.includes('links') || key === 'slug' || key === 'color' ? 'ltr' : 'auto'; }
+  else { input.value = lines ? value.join('\n') : value ?? ''; input.dir = path.includes('links') || path.includes('social') || ['slug', 'color', 'email', 'tel'].includes(key) ? 'ltr' : 'auto'; }
   const commit = () => {
     set(path, input.type === 'checkbox' ? input.checked : lines ? input.value.split('\n') : input.value);
     if (key === 'name') { drawSections(); $('section-title').textContent = title(selected); }
