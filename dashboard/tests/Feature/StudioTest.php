@@ -139,13 +139,15 @@ class StudioTest extends TestCase
         $this->get('/admin')->assertOk()->assertSee('"social":{"instagram"', false)->assertSee('"privacy"', false);
     }
 
-    public function test_setup_creates_the_first_admin_then_goes_inert(): void
+    public function test_setup_needs_the_token_and_then_creates_an_admin(): void
     {
-        $this->postJson('/api/setup', ['password' => 'short'])->assertUnprocessable();
-        $this->postJson('/api/setup', ['password' => 'a-strong-password'])->assertOk()->assertJson(['ok' => true, 'email' => 'admin@646.qa']);
-        $this->assertTrue(auth()->attempt(['email' => 'admin@646.qa', 'password' => 'a-strong-password']));
+        config(['app.setup_hash' => hash('sha256', 'secret-token')]);
 
-        $this->postJson('/api/setup', ['email' => 'other@646.qa', 'password' => 'another-password'])->assertForbidden();
-        $this->assertSame(1, User::count());
+        $this->postJson('/api/setup', ['email' => 'me@646.qa', 'password' => 'a-strong-password'])->assertNotFound();
+        $this->postJson('/api/setup', ['token' => 'wrong', 'email' => 'me@646.qa', 'password' => 'a-strong-password'])->assertNotFound();
+        $this->postJson('/api/setup', ['token' => 'secret-token', 'password' => 'short'])->assertUnprocessable();
+
+        $this->postJson('/api/setup', ['token' => 'secret-token', 'email' => 'me@646.qa', 'password' => 'a-strong-password'])->assertOk()->assertJson(['ok' => true, 'email' => 'me@646.qa']);
+        $this->assertTrue(auth()->attempt(['email' => 'me@646.qa', 'password' => 'a-strong-password']));
     }
 }

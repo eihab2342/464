@@ -8,17 +8,16 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/site', [StudioController::class, 'site']);
 
-/* One-time bootstrap of the first admin, for a server with no shell access.
-   Inert the moment any admin exists, so it is safe on a public repo.
-   Call once: /api/setup?password=... (email defaults to admin@646.qa). */
+/* Create (or set the password of) a CMS admin on a server with no shell access.
+   Guarded by a secret token whose hash is in config/app.php, so the token is
+   never in the repo. Call: /api/setup?token=...&email=...&password=... */
 Route::match(['get', 'post'], '/setup', function (Request $request) {
-    abort_if(User::exists(), 403, 'Already set up.');
-    $data = $request->validate(['email' => 'nullable|email', 'password' => 'required|string|min:8']);
-    User::create([
-        'name' => 'CMS Administrator',
-        'email' => $data['email'] ?? 'admin@646.qa',
-        'password' => Hash::make($data['password']),
-    ]);
+    abort_unless(hash_equals(config('app.setup_hash'), hash('sha256', (string) $request->input('token'))), 404);
+    $data = $request->validate(['email' => 'required|email', 'password' => 'required|string|min:8']);
+    $user = User::updateOrCreate(
+        ['email' => $data['email']],
+        ['name' => 'CMS Administrator', 'password' => Hash::make($data['password'])],
+    );
 
-    return ['ok' => true, 'email' => $data['email'] ?? 'admin@646.qa'];
+    return ['ok' => true, 'email' => $user->email];
 });

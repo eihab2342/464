@@ -15,6 +15,10 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // SHA-256 of the secret token that /api/setup needs to create a CMS admin.
+    // Only the hash lives here, so the token itself is never exposed in the repo.
+    'setup_hash' => env('SETUP_HASH', 'e1b29187a6a4d4852fa4efc4be8790f2481b3ed1190890b371e45d49bb723d83'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
